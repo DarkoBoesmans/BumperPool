@@ -12,14 +12,14 @@
     "format": "prettier --write src styles test tools html index.html legal.html 404.html"
   },
   "dependencies": {
-    "@supabase/realtime-js": "^2.118.0",
+    "@supabase/realtime-js": "^2.119.2",
     "three": "0.128.0"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/three": "0.128.0",
-    "prettier": "^3.9.10",
-    "sass": "^1.107.0",
+    "prettier": "^3.10.1",
+    "sass": "^1.108.2",
     "typescript": "^5.9.3"
   }
 }
