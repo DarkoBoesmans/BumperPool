@@ -68,7 +68,7 @@
       @include slim;
     }
     body:has(#start[hidden]):has(#coach:not([hidden])) & {
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 240px); // above the camera tips
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 280px); // above the camera tips, three lines in Dutch
     }
   }
   // a phone on its side: one slim line above the spin pad

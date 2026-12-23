@@ -38,6 +38,16 @@
   margin: 0;
   font-size: 13px;
   color: var(--ink-3);
+  a {
+    display: inline-block;
+    padding-block: 4px; // a finger can hit it
+    color: inherit; // the browser's own link colour is made for a dark page: 1.7:1 on the paper
+    text-underline-offset: 2px;
+    &:hover {
+      color: var(--ink);
+      text-decoration-thickness: 2px;
+    }
+  }
   &--center {
     text-align: center;
   }
