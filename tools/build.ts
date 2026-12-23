@@ -2,7 +2,7 @@
 // `bun run build` for the site, tools/dev.ts calls it again whenever a file changes.
 import * as sass from "sass";
 import { HOST } from "../src/net/supa";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 
 export const OUT = "dist";
 
@@ -73,8 +73,27 @@ export async function buildAll({ minify = true } = {}): Promise<boolean> {
   for (const f of ["robots.txt", "sitemap.xml"]) await cp(f, `${OUT}/${f}`); // the two pages, for search engines
   await cp("app.webmanifest", `${OUT}/app.webmanifest`); // put on a phone's home screen, it opens like an app
   await cp("music", `${OUT}/music`, { recursive: true }); // the jukebox's records and the café's rooms (tools/records.ts, beds.ts)
+  await serviceWorker(minify);
   console.log(`built ${OUT}/ in ${Math.round(performance.now() - t0)} ms`);
   return true;
+}
+
+/** sw.js, with the list of files the game needs to start without internet: everything but the records and what only
+ * other sites read */
+async function serviceWorker(minify: boolean): Promise<void> {
+  const all = await readdir(OUT, { recursive: true, withFileTypes: true }),
+    files = all
+      .filter((f) => f.isFile())
+      .map((f) => `${f.parentPath}/${f.name}`.slice(OUT.length + 1))
+      .filter((f) => !/^(music|licenses)\/|^(share\.jpg|robots\.txt|sitemap\.xml|404\.html)$|\.(txt|map)$/.test(f));
+  const js = await Bun.build({
+    entrypoints: ["src/offline/sw.ts"],
+    outdir: OUT,
+    naming: "sw.js",
+    minify,
+    define: { FILES: JSON.stringify(["./", ...files.sort()]) },
+  });
+  if (!js.success) throw new AggregateError(js.logs, "sw.js");
 }
 
 if (import.meta.main) process.exit((await buildAll()) ? 0 : 1);

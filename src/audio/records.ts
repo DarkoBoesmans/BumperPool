@@ -23,10 +23,12 @@ export function initRecords(room: AudioNode): void {
   lp.connect(send).connect(room);
 }
 
-export function playRecord(r: Record_, onEnd: () => void): void {
+/** `onFail`: the record can't be fetched (no internet) */
+export function playRecord(r: Record_, onEnd: () => void, onFail: () => void): void {
   if (!el) return;
   el.src = "music/" + r.file;
   el.onended = onEnd;
+  el.onerror = onFail;
   want = true;
   el.play().catch(() => void 0); // refused before the first press: wake() tries again on the next one
 }

@@ -184,7 +184,7 @@ function build(): void {
         const opts = r.opts();
         const body =
           r.kind === "sw"
-            ? `<div class="c-swatches" role="radiogroup" aria-label="${esc(t(r.label))}">${opts.map(([v, l]) => `<button class="c-swatches__swatch${v ? "" : " c-swatches__swatch--none"}" type="button" role="radio" data-k="${r.k}" data-v="${key(v)}" style="--c:${v || "transparent"}" aria-label="${esc(t(r.label))} ${esc(t(l))}" title="${esc(t(l))}"></button>`).join("")}</div>`
+            ? `<div class="c-swatches" role="radiogroup" aria-label="${esc(t(r.label))}">${opts.map(([v], i) => `<button class="c-swatches__swatch${v ? "" : " c-swatches__swatch--none"}" type="button" role="radio" data-k="${r.k}" data-v="${key(v)}" style="--c:${v || "transparent"}" aria-label="${esc(t(r.label))} ${v ? i + 1 : esc(t("None"))}"></button>`).join("")}</div>`
             : `<div class="c-chips" role="radiogroup" aria-label="${esc(t(r.label))}">${opts.map(([v, l]) => `<button class="c-chips__chip" type="button" role="radio" data-k="${r.k}" data-v="${key(v)}">${esc(t(l))}</button>`).join("")}</div>`;
         return `<div class="c-maker__row"><span class="c-maker__label">${esc(t(r.label))}</span>${body}</div>`;
       })

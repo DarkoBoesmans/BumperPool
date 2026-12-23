@@ -21,6 +21,8 @@ export interface Settings {
   mine: Mine;
   opp: string;
   fx: Fx;
+  /** a copy of the game in the browser, to play without internet; unset: only when it is on your home screen */
+  offline?: boolean;
 }
 export interface Drag {
   id: number;

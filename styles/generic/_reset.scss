@@ -1,5 +1,4 @@
-// A small reset: border-box everywhere, controls inherit the type, and `hidden` always hides. Plus two page-wide
-// bits: the fade between pages and the fade under a scrolling box.
+// A small reset: border-box everywhere, controls inherit the type, and `hidden` always hides.
 *,
 *::before,
 *::after {
@@ -17,9 +16,4 @@ input {
 }
 [hidden] {
   display: none !important;
-}
-
-// going from the game to the legal page and back fades instead of flashing white
-@view-transition {
-  navigation: auto;
 }

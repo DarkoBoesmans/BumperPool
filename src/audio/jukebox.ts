@@ -31,7 +31,11 @@ const J = {
   choruses: 2,
   /** the record on the turntable, or null while the trio plays */
   rec: null as Record_ | null,
+  /** a record could not be fetched: the trio stands in until you ask for a record or the internet is back */
+  noRecords: false,
 };
+const trio = () => juke.style === "trio" || J.noRecords;
+globalThis.addEventListener?.("online", () => (J.noRecords = false));
 const nextFit = (i: number) => (i + 1) % SONGS.length;
 /** the records that fit: this bar's mood, or every record */
 const crate = () => (juke.style === "all" ? RECORDS : RECORDS.filter((r) => r.mood === moodOf(C.venue?.id)));
@@ -54,7 +58,11 @@ function startRecord(r: Record_): void {
     n: list.indexOf(r) + 1,
     total: list.length,
   });
-  playRecord(r, () => nextSong());
+  playRecord(
+    r,
+    () => nextSong(),
+    () => (J.noRecords = true),
+  );
   for (const f of songListeners) f();
 }
 /** inside a press, the first one: the first record starts in the same breath, which a phone needs */
@@ -134,6 +142,7 @@ function startSong(t: number): void {
 }
 export function nextSong(): void {
   if (!au.A) return;
+  J.noRecords = false;
   if (juke.style !== "trio") {
     const list = crate(),
       i = J.rec ? list.indexOf(J.rec) : ((Math.random() * list.length) | 0) - 1; // from the trio: any record
@@ -146,7 +155,7 @@ export function nextSong(): void {
 function schedule(): void {
   const A = au.A;
   if (!A || A.state !== "running") return;
-  if (juke.style !== "trio") {
+  if (!trio()) {
     // records: start one, and change the crate when the bar changes
     if (!J.rec || (juke.style === "bar" && J.rec.mood !== moodOf(C.venue?.id))) startRecord(rnd(crate()));
     return;

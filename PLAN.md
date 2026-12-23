@@ -4,7 +4,7 @@ Level: Showcase-game, eigen stack (geen Next.js of Payload) · Start: bestaand p
 
 ## Volgende stap
 
-Darko: PR #14 mergen (v0.17.1 en v0.17.2 samen), daarna de PR van v0.17.3.
+Darko: PR #14, #15 en de PR van v0.17.4 mergen, in die volgorde. Daarna testen met 3 mensen (`docs/testen.md`).
 
 ## Fases
 
@@ -34,9 +34,16 @@ Darko: PR #14 mergen (v0.17.1 en v0.17.2 samen), daarna de PR van v0.17.3.
   - [x] Winkel met tekeningen en "te kort"; uitleg in 3 stappen naast de 15
   - [x] Geen scrollen meer in de menu's (bladzijden), app-manifest voor het beginscherm
   - [ ] Commit, PR, merge door Darko
+- [ ] 2e. Release v0.17.4 (branch `claude/v0.17.4`)
+  - [x] README met filmpje en speelknop, foute uitleg over online weg, LICENSE (alle rechten voorbehouden)
+  - [x] Casetekst (`docs/case.md`) en testblad (`docs/testen.md`)
+  - [x] Spelen zonder internet, eerst in de privacytekst, dan gebouwd
+  - [x] Eerlijke melding als online plat ligt, 404 in twee talen, hapering tussen de pagina's weg
+  - [x] Getest in Chromium, Firefox en WebKit (de motor van Safari)
+  - [ ] Commit, PR, merge door Darko
+  - [ ] Darko: de [haken] in `docs/case.md` invullen, testen met 3 mensen
 - [ ] 2c. Daarna: overige juryfixes (`.jury/tjoepbiljart-local/scorecard.md`, lokaal)
-  - [ ] Eerlijke melding als online plat ligt (drie talen)
-  - [ ] Namen voor de huidskleuren (drie talen)
+  - [ ] Namen voor de huidskleuren (nu een nummer, drie talen)
 - [ ] 3. P3-punten uit de intake
 - [ ] 4. PR #12 (Dependabot) testen; die raakt ook `@supabase/realtime-js`, dus pas na fase 1
 

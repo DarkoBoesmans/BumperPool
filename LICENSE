@@ -1,0 +1,13 @@
+Copyright (c) 2026 Darko Boesmans. All rights reserved.
+
+You are welcome to play the game, read this code and learn from it. Beyond what the law and GitHub's own terms
+already allow, you may not copy, change, publish or sell it, or any part of it, without written permission first.
+Ask through an issue on https://github.com/DarkoBoesmans/BumperPool.
+
+These parts belong to others and keep their own licences:
+
+- three.js, @supabase/realtime-js, @supabase/phoenix: MIT; tslib: 0BSD (the build puts the texts in dist/licenses/)
+- Anton, Chakra Petch, Abril Fatface, Merriweather: SIL OFL 1.1 (fonts/OFL.txt)
+- Permanent Marker: Apache 2.0 (fonts/LICENSE-permanent-marker.txt)
+- Records in music/ by Kevin MacLeod (incompetech.com): CC BY 4.0
+- Café recordings in music/ by Joseph Sardin and Axeline T. (bigsoundbank.com): CC0 1.0

@@ -9,7 +9,9 @@ import { t, onLang } from "../i18n";
 import { views } from "./menu";
 import { initTabs } from "./tabs";
 
-let cafes: Listing[] = [];
+let cafes: Listing[] = [],
+  /** the line to the list: still ringing, answered, or why not */
+  line: "ringing" | "open" | Error = "ringing";
 
 /** the line under the players in the drawer */
 export function cafeNote(): string {
@@ -37,6 +39,14 @@ export function drawCafeBox(): void {
 
 function drawList(): void {
   const ul = $("#cafeList");
+  if (line !== "open") {
+    // no list is not the same as an empty list
+    ul.innerHTML =
+      line === "ringing"
+        ? `<li class="c-online__empty">${esc(t("Looking which cafés are open…"))}</li>`
+        : `<li class="c-online__empty">${esc(line.message)}</li><li><button class="c-btn c-btn--small" type="button" data-retry><span class="c-btn__label">${esc(t("Try again"))}</span></button></li>`;
+    return;
+  }
   ul.innerHTML = cafes.length
     ? cafes
         .map(
@@ -71,13 +81,21 @@ export function initOnlineMenu(go: (walkIn: () => Promise<unknown>) => Promise<v
     }
   };
   const who = () => name.value.trim() || myName();
-  views.online = () => {
-    name.value ||= myName();
+  const ring = () => {
+    if (line !== "open") line = "ringing";
     drawList();
     watchLobby((c) => {
       cafes = c;
+      line = "open";
       drawList();
-    }).catch((e) => fail(e));
+    })
+      .then(() => (line = "open"))
+      .catch((e: Error) => (line = e))
+      .then(drawList);
+  };
+  views.online = () => {
+    name.value ||= myName();
+    ring();
   };
   onLang(drawList);
   const caption = () =>
@@ -97,6 +115,7 @@ export function initOnlineMenu(go: (walkIn: () => Promise<unknown>) => Promise<v
   $("#btnJoinCode").addEventListener("click", (e) => byCode(e.currentTarget as HTMLButtonElement, code.value));
   code.addEventListener("input", () => (code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, "")));
   $("#cafeList").addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("[data-retry]")) return ring();
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-code]");
     if (b) void byCode(b, b.dataset.code!);
   });

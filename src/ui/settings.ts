@@ -7,6 +7,7 @@ import { juke, nextSong, setStyle, onSong } from "../audio/jukebox";
 import { $, $$, esc } from "./dom";
 import { app, saveSettings, type Settings } from "./app";
 import { initTabs } from "./tabs";
+import { dropCopy, initOffline } from "./offline";
 
 const FX: { k: keyof Fx; title: string; desc: string }[] = [
   { k: "ps2", title: "PS2 filter", desc: "Low resolution, dithered colour, scanlines" },
@@ -132,7 +133,7 @@ export function initSettings(apply: (k: Applied) => void): (on: boolean) => void
       return;
     }
     wipeData();
-    location.reload();
+    void dropCopy().finally(() => location.reload());
   });
   // the jukebox
   const song = () => {
@@ -160,6 +161,7 @@ export function initSettings(apply: (k: Applied) => void): (on: boolean) => void
     if ((e.target as HTMLElement).id === "settings") open(false);
   });
   initTabs($("#settings [role=tablist]"));
+  initOffline();
   sync();
   syncFx();
   song();

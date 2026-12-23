@@ -411,10 +411,6 @@ a Der is gien café open mee code {code}.
 v Dat café zit vol: er zijn al vier mensen.
 a Da café zit vol: der zen al vier man.
 
-= Can't reach the online cafés right now. Check your connection and try again.
-v De online cafés zijn nu niet bereikbaar. Controleer je verbinding en probeer opnieuw.
-a De online cafés zen nu nie te bereiken. Kijkt ou verbinding noa en probeert opnieuw.
-
 = Pages
 v Pagina's
 a Bladzekes
@@ -678,3 +674,39 @@ a ~
 = Plain
 v Effen
 a ~
+
+= You are offline. The cafés need internet.
+v Je bent offline. De cafés hebben internet nodig.
+a G'hebt gien internet. De cafés hemmen da nodig.
+
+= The online cafés don't answer. That is most likely our side, not yours. The regulars are still in.
+v De online cafés antwoorden niet. Dat ligt wellicht aan ons, niet aan jou. De stamgasten zijn er wel.
+a D'online cafés antwoorden nie. Da ligt woarschijnlijk oan ons, nie oan ou. De sjtamgasten zijn er wel.
+
+= Looking which cafés are open…
+v Even kijken welke cafés open zijn…
+a Efkes zien welke cafés open zijn…
+
+= Try again
+v Opnieuw proberen
+a Nog ne kier proberen
+
+= Play without internet
+v Spelen zonder internet
+a Sjpeelen zonder internet
+
+= Keeping a copy of the game…
+v Het spel wordt bewaard…
+a 't Sjpel word bewoard…
+
+= On: the game also starts without internet. Records join once you have heard them.
+v Aan: het spel start ook zonder internet. Platen gaan mee zodra je ze gehoord hebt.
+a Oan: 't sjpel sjtart uuk zonder internet. Ploaten goan mee as ge ze g'huurd hebt.
+
+= That didn't work here. Check your connection, or the free space on your device.
+v Dat lukte hier niet. Kijk je verbinding na, of de vrije ruimte op je toestel.
+a Da ging hier nie. Ziet ou verbinding ne kier na, of de ploats op ou toestel.
+
+= Off: the game needs internet to start. On keeps a copy in this browser, about 2 MB.
+v Uit: het spel heeft internet nodig om te starten. Aan bewaart een kopie in deze browser, ongeveer 2 MB.
+a Uit: 't sjpel eet internet nodig veur te sjtarten. Oan bewoart een kopie in deezen browser, ongeveer 2 MB.
