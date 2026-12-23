@@ -175,6 +175,49 @@
     color: #ffd24a;
     animation: c-blink 0.5s steps(2) infinite;
   }
+  // an upright phone: the middle gives its room to the names
+  @include upright {
+    &__plate {
+      gap: 5px;
+      padding: 6px 9px 6px 14px;
+      &--right {
+        padding: 6px 14px 6px 9px;
+      }
+    }
+    &__who {
+      flex: 1;
+    }
+    &__points {
+      font-size: 30px;
+    }
+    &__mid {
+      padding: 6px 13px;
+    }
+    &__game {
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+    @include below($bp-tiny) {
+      width: calc(100% - 12px);
+      &__plate {
+        gap: 4px;
+        padding-inline: 12px 6px;
+        &--right {
+          padding-inline: 6px 12px;
+        }
+      }
+      &__name {
+        font-size: 14px;
+      }
+      &__pips {
+        gap: 2px;
+      }
+      &__pip {
+        width: 7px;
+        height: 7px;
+      }
+    }
+  }
   // a phone on its side: every pixel of height counts
   @include short {
     top: calc(env(safe-area-inset-top, 0px) + 6px);

@@ -31,6 +31,8 @@ export const net = {
   /** everyone in the café, first come first */
   members: [] as Member[],
   ready: false,
+  /** past the door: only then may you seat people. A newcomer's list can start with just you on it */
+  inside: false,
   rev: 0,
   /** whose version of the game we hold: equal revisions go to the lower id, so every table ends up the same */
   from: "",
@@ -67,7 +69,7 @@ export async function openCafe(name: string, look: Look | null, open: boolean): 
   newMatch("online", { names: [name, ""] });
   G.seats = [net.uid, null, null, null];
   G.board = [];
-  net.ready = true;
+  net.ready = net.inside = true;
   arrange();
   push();
   return code;
@@ -80,9 +82,12 @@ export async function joinCafe(code: string, name: string, look: Look | null): P
   await enter(code, name, look);
   setG(null);
   newMatch("online", { names: ["", ""] });
-  for (let i = 0; i < 40 && !net.ready; i++) await new Promise((r) => setTimeout(r, 150));
-  const me = net.members.findIndex((m) => m.uid === net.uid);
-  if (!net.ready || net.members.length < 2) {
+  // the game and the list of who is in come separately, in either order: wait for both, with you on the list
+  const place = () => net.members.findIndex((m) => m.uid === net.uid),
+    inside = () => net.ready && net.members.length > 1 && place() >= 0;
+  for (let i = 0; i < 40 && !inside(); i++) await new Promise((r) => setTimeout(r, 150));
+  const me = place();
+  if (!inside()) {
     leaveOnline();
     throw new Error(t("No café is open with code {code}.", { code }));
   }
@@ -90,12 +95,23 @@ export async function joinCafe(code: string, name: string, look: Look | null): P
     leaveOnline();
     throw new Error(t("That café is full: four people already."));
   }
+  net.inside = true;
 }
 
 async function enter(code: string, name: string, look: Look | null): Promise<void> {
   leaveOnline();
   stopLobby();
-  Object.assign(net, { code, myName: name, look, members: [], ready: false, rev: 0, from: "", pending: null });
+  Object.assign(net, {
+    code,
+    myName: name,
+    look,
+    members: [],
+    ready: false,
+    inside: false,
+    rev: 0,
+    from: "",
+    pending: null,
+  });
   hooks.me = () => net.uid;
   net.ch = await channel("tjoep:cafe:" + code, net.uid, (ch) =>
     ch
@@ -112,7 +128,7 @@ export function leaveOnline(): void {
   net.ch = null;
   net.code = "";
   net.members = [];
-  net.ready = false;
+  net.ready = net.inside = false;
   hooks.me = () => "local";
 }
 
@@ -122,7 +138,7 @@ function onSync(ch: RealtimeChannel): void {
     .map(([uid, [p]]) => (saneMember(p) ? { uid, name: p.name, look: p.look, at: p.at } : null))
     .filter((m): m is Member => !!m)
     .sort((a, b) => a.at - b.at || a.uid.localeCompare(b.uid));
-  if (leader() && net.ready) {
+  if (leader() && net.inside) {
     const fresh = net.members.some((m) => !was.has(m.uid) && m.uid !== net.uid);
     if (arrange() || fresh) push(); // seats changed, or a newcomer needs the game
     if (net.open) void advertise({ code: net.code, host: net.myName, n: net.members.length }).catch(() => {});
