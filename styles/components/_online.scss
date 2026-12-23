@@ -1,18 +1,39 @@
-// Online play in the menu: your name, three printed cards (open your café, a code, the list of open cafés), and in
+// Online play in the menu: your name, two tabs (walk in with a code or from the list, open your own café), and in
 // the match drawer the café's code in big letters to read out across the table.
 @use "../settings/tokens" as *;
 @use "../tools/mixins" as *;
 
 .c-online {
-  display: grid;
-  gap: $s3;
-  &__card {
+  // a phone on its side: your name and the tabs on the left, the tab's card on the right
+  @include short {
+    &.c-view__body {
+      display: grid;
+      grid-template: minmax(0, 1fr) auto / 1fr 1.4fr;
+      gap: $s2 $s3;
+      .o-stack {
+        grid-area: 1 / 2 / 3 / 3;
+      }
+    }
+  }
+  &__who {
     display: grid;
+    align-content: start;
+    gap: $s3;
+    @include short {
+      gap: $s2;
+    }
+  }
+  &__card {
+    display: flex;
+    flex-direction: column;
     gap: $s2;
     padding: $s3;
     border: 2px solid $poster-ink;
     background: rgba(255, 255, 255, 0.28);
-    box-shadow: 3px 3px 0 $poster-ink;
+    @include short {
+      padding: $s2 $s3;
+      gap: 6px;
+    }
   }
   &__head {
     margin: 0;
@@ -25,8 +46,11 @@
   }
   &__join {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: $s2;
+    @include below($bp-tiny) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   &__code {
     @include display(24px, 0.4em);
@@ -34,6 +58,9 @@
   }
   &__list {
     display: grid;
+    align-content: start;
+    min-height: 44px;
+    max-height: 200px;
     gap: 6px;
     margin: 0;
     padding: 0;

@@ -1,6 +1,14 @@
 # Tjoepbiljart
 
-Belgian tap billiards (golfbiljart) in the browser, set in a smoky low-poly café with a PS2 look. The rules follow the GZV spelreglement 2026-2027 and the table follows the GZV standaardnormen and the NLGB line drawing. [RULES.md](RULES.md) lists every article and how the referee handles it.
+[![A white ball comes off the cushion and drops: goal, then the replay from the goal camera](docs/goal.webp)](https://darkoboesmans.github.io/BumperPool/)
+
+### [▶ Play it in your browser](https://darkoboesmans.github.io/BumperPool/)
+
+Belgian tap billiards (golfbiljart) in a smoky café that looks like a PlayStation 2 game. Walk into town as a nobody, beat eighteen regulars in their own bars, or play a friend online with a four-letter code. Free, on computer and phone, in Vlaams, English and the dialect of Aalst.
+
+The rules follow the GZV spelreglement 2026-2027 and the table follows the GZV standaardnormen and the NLGB line drawing. [RULES.md](RULES.md) lists every article and how the referee handles it. Not affiliated with GZV or NLGB.
+
+## What is in it
 
 - Five balls each, eight rubber posts, one goal at each end with a lip behind the hole that catches hard balls, best of three games
 - **Story, The Newcomer**: you make your player first, then walk into town where nobody knows you and beat the regulars one by one, each in their own bar, from an old brown café up to a live TV studio. A counter shows how many of the eighteen you have beaten. Pick a regular to see their strengths and weaknesses
@@ -24,8 +32,7 @@ Belgian tap billiards (golfbiljart) in the browser, set in a smoky low-poly caf�
 - **Online**: open your own café and share its code of four letters, or walk into an open one from the list. Up to four people: two at the table, the others chalk their name on the board and play the winner, or two against two with partners taking turns. Nothing is stored
 - **Three languages**: Vlaams, English and Oilsjters (the dialect of Aalst), picked under the main menu. The game's name is never translated
 - The old arcade code (up, up, down, down, left, right, left, right, B, A; on a phone: swipe, then tap twice) opens the back room early. A poster on the café wall spells it out, and the story and the shop hint at it
-
-**Play it:** https://darkoboesmans.github.io/BumperPool/ (always the latest version on `main`)
+- **Plays without internet**: put it on your home screen, or turn it on in Settings, Game. Everything but the online cafés works
 
 ## Run it
 
@@ -49,7 +56,9 @@ bun run dev          # builds to dist/, rebuilds on save, serves http://localhos
 
 `.github/workflows/pages.yml` checks every pull request (types, tests, build) and publishes `dist/` on every push to `main`. Repo setting: Settings, Pages, Source: **GitHub Actions**. Dependabot (`.github/dependabot.yml`) opens one update PR a month for the actions and one for the dev tools.
 
-Online play is switched off ("Coming soon") until it is finished. The code is still there (`src/net/`): it uses Claude's shared artifact storage, so it only ever worked in the copy published inside Claude.
+Online play runs on Supabase Realtime (`src/net/supa.ts`): public channels, nothing stored. `.github/workflows/keepalive.yml` keeps the free project awake.
+
+Playing without internet is a service worker (`src/offline/sw.ts`), only there once the player asks for it. The network comes first, so a new version shows at once; the kept copy steps in when the network is gone.
 
 ## Power: what is hard?
 
@@ -168,6 +177,7 @@ TypeScript in `src/`, one job per file, no file much over 300 lines.
 | `src/ui/` | Menus, story, freeplay, maker, shop, HUD, banners, end card, tutorial, settings |
 | `src/game/` | Input, game flow, the goal and foul show, the opponent's turn, the frame loop |
 | `src/net/` | Online play and the check on every table update |
+| `src/offline/` | The service worker for playing without internet |
 | `src/main.ts` | Boot and wiring |
 | `src/legal.ts` | The small-print page's language switch |
 | `src/types.ts`, `src/types-people.ts` | Shared shapes: the table and the game, the people |
@@ -198,7 +208,8 @@ Class names are BEM: `c-block__element--modifier`. States are `is-` classes (`is
 
 - No cookies, no analytics, no ads, no third-party scripts or embeds, no accounts, no e-mail, no payments
 - Progress, settings and your language stay in the browser's local storage (`tjoepbiljart.*`; old `golfbiljart.*` saves move over once), which is strictly necessary storage: no consent banner needed. Settings, Game, Delete my data wipes it
-- Online play is switched off for now
+- Online play sends the name you type, your look and the game to the others in the café, through Supabase in Frankfurt. Nothing is stored
+- The copy for playing without internet is only made when you ask for it, and Delete my data removes it
 - Menus are keyboard and screen-reader friendly and pass an axe-core audit; aiming works from the keyboard too (`B`, `A` `D`, `W` `S`, `Space`)
 - Meant for players aged 16 and over: the café has cigars and whisky
 
@@ -207,5 +218,7 @@ Class names are BEM: `c-block__element--modifier`. States are `is-` classes (`is
 See [SECURITY.md](SECURITY.md): how to report a problem privately and what is in place (Content Security Policy, checked online updates, pinned actions).
 
 ## Licences
+
+The game itself is © Darko Boesmans, all rights reserved: read it and learn from it, ask before you use it. See [LICENSE](LICENSE). The parts made by others keep their own licences:
 
 three.js (MIT) comes from npm; the build puts its licence in `dist/licenses/three.txt` and a notice at the top of `main.js`. Anton, Chakra Petch, Abril Fatface and Merriweather (SIL OFL 1.1) and Permanent Marker (Apache 2.0) are in `fonts/` with their licences. The café sounds are BigSoundBank recordings by Joseph Sardin and Axeline T. (CC0), fetched and looped by `bun tools/beds.ts`.

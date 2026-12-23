@@ -24,6 +24,12 @@
     grid-template-columns: 16px 1fr;
     align-items: start;
     min-height: calc(2 * 1.3em);
+    @media (max-width: $bp-phone) and (max-height: 720px) {
+      min-height: 0;
+    }
+    @media (max-height: 340px) {
+      min-height: 0;
+    }
     font: 600 12.5px/1.3 $f-ui;
     color: var(--ink-2);
     &::before {

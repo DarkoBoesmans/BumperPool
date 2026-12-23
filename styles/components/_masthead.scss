@@ -4,7 +4,7 @@
 
 .c-masthead {
   text-align: center;
-  margin-bottom: clamp(8px, 2vh, 21px);
+  margin-bottom: clamp(8px, 1.6vh, 21px);
   @include below($bp-phone) {
     margin-bottom: 8px;
   }
@@ -13,6 +13,7 @@
   }
   &__logo {
     margin: 0;
+    padding-bottom: 0.08em; // room for the tails of p and j above the ribbon
     font: 400 clamp(44px, min(8vw, 9.4vh), 76px) / 0.95 $f-poster;
     color: $poster-red;
     letter-spacing: -0.01em;
@@ -34,12 +35,34 @@
   .c-start__panel:has(#btnResume:not([hidden])) &__lede {
     display: none;
   }
+  .c-start__panel:has(#btnResume:not([hidden])) &__ribbon {
+    @media (max-height: 740px) {
+      display: none;
+    }
+  }
   &__lede {
     margin: clamp(6px, 1.3vh, 13px) auto 0;
     max-width: 34ch;
     text-wrap: balance;
     font: italic 400 14px/1.5 $f-serif;
     color: var(--ink-2);
+  }
+  @media (max-height: 780px) {
+    &__lede {
+      display: none;
+    }
+  }
+  @media (max-width: $bp-phone) and (max-height: 660px) {
+    margin-bottom: 4px;
+    &__logo {
+      font-size: 38px;
+    }
+    &__ribbon {
+      margin-top: 4px;
+      padding: 4px 18px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
   }
   @include short {
     display: flex;

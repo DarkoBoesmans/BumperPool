@@ -22,7 +22,7 @@ const PROPS = new Set(
     " ",
   ),
 );
-const DATA = /^src\/(data\/|core\/(fouls|powers|rules|power|table)\.ts|ui\/(tutorial|settings)\.ts)/;
+const DATA = /^src\/(data\/|core\/(fouls|powers|rules|power|table)\.ts|ui\/(tutorial|settings|maker)\.ts)/;
 const PEOPLE = /^src\/data\/regulars\//;
 
 /** which sheet (src/i18n/sheets/<name>.txt) a key's lines go in, by the file it comes from */
@@ -126,6 +126,11 @@ export async function codeKeys(): Promise<{ keys: Map<string, string>; warnings:
         !(PEOPLE.test(file) && n.name.getText() === "name")
       )
         values(n.initializer, sf, add, warn);
+      // the player maker's choices: [value, "Text"]
+      if (/ui\/maker\.ts$/.test(file) && ts.isArrayLiteralExpression(n) && n.elements.length === 2) {
+        const [, text] = n.elements;
+        if (ts.isStringLiteral(text)) add(text.text);
+      }
       n.forEachChild(walk);
     });
   }

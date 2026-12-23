@@ -26,7 +26,7 @@
   }
   &__title {
     margin: 0;
-    font: 400 34px/1 $f-poster;
+    font: 400 clamp(25px, 7.6vw, 34px) / 1 $f-poster;
     color: $poster-red;
     text-shadow: 2px 2px 0 rgba(31, 21, 14, 0.18);
     @include short {

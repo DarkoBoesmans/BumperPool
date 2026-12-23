@@ -1,11 +1,11 @@
 <div class="c-view" data-view="me" hidden>
   <h2 class="c-view__title">Your player</h2>
   <p class="c-maker__first" id="meFirst" role="status" hidden>
-    Before the story starts, make your player: pick a name and a look, then press Done.
+    Before the story starts, make your player: pick a name and a look, then press Save player.
   </p>
-  <div class="c-maker c-view__body">
+  <div class="c-maker c-view__body c-view__body--fit">
     <div class="c-maker__face">
-      <canvas class="c-maker__canvas" id="meFace" width="64" height="64" aria-hidden="true"></canvas>
+      <canvas class="c-maker__canvas" id="meFace" width="96" height="168" aria-hidden="true"></canvas>
       <label class="c-field"
         ><span class="c-field__label">Name</span
         ><input
@@ -33,10 +33,18 @@
         </button>
       </div>
       <div class="o-stack" id="meForm">
-        <section class="o-stack__item c-maker__panel" id="tpBody" role="tabpanel" aria-labelledby="tbBody"></section>
-        <section class="o-stack__item c-maker__panel" id="tpHair" role="tabpanel" aria-labelledby="tbHair"></section>
-        <section class="o-stack__item c-maker__panel" id="tpFace" role="tabpanel" aria-labelledby="tbFace"></section>
-        <section class="o-stack__item c-maker__panel" id="tpStyle" role="tabpanel" aria-labelledby="tbStyle"></section>
+        <section class="o-stack__item o-pages" id="tpBody" role="tabpanel" aria-labelledby="tbBody">
+          <div class="o-pages__box c-maker__panel" data-paged></div>
+        </section>
+        <section class="o-stack__item o-pages" id="tpHair" role="tabpanel" aria-labelledby="tbHair">
+          <div class="o-pages__box c-maker__panel" data-paged></div>
+        </section>
+        <section class="o-stack__item o-pages" id="tpFace" role="tabpanel" aria-labelledby="tbFace">
+          <div class="o-pages__box c-maker__panel" data-paged></div>
+        </section>
+        <section class="o-stack__item o-pages" id="tpStyle" role="tabpanel" aria-labelledby="tbStyle">
+          <div class="o-pages__box c-maker__panel" data-paged></div>
+        </section>
       </div>
     </div>
   </div>

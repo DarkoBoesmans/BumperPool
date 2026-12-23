@@ -11,6 +11,7 @@ let rc: RealtimeClient | null = null;
 
 /** join a channel; resolves once it is live, rejects if the cafés can't be reached */
 export function channel(topic: string, key: string, setup: (ch: RealtimeChannel) => void): Promise<RealtimeChannel> {
+  if (navigator.onLine === false) return Promise.reject(new Error(t("You are offline. The cafés need internet.")));
   rc ??= new RealtimeClient(`https://${HOST}/realtime/v1`, { params: { apikey: KEY } });
   const ch = rc.channel(topic, { config: { broadcast: { self: false }, presence: { key, enabled: true } } });
   setup(ch);
@@ -18,8 +19,16 @@ export function channel(topic: string, key: string, setup: (ch: RealtimeChannel)
     const timer = setTimeout(() => fail(), 12000),
       fail = () => {
         clearTimeout(timer);
-        void rc?.removeChannel(ch);
-        no(new Error(t("Can't reach the online cafés right now. Check your connection and try again.")));
+        if (rc && rc.getChannels().length > 1) void rc.removeChannel(ch);
+        else {
+          void rc?.disconnect(); // nobody else on this line: hang up, so the next try dials afresh
+          rc = null;
+        }
+        no(
+          new Error(
+            t("The online cafés don't answer. That is most likely our side, not yours. The regulars are still in."),
+          ),
+        );
       };
     ch.subscribe((st) => {
       if (st === "SUBSCRIBED") {

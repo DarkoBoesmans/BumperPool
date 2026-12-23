@@ -1,6 +1,7 @@
 // Tab panels share one grid cell, so switching tabs never changes the size of the box.
 .o-stack {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   min-height: 0;
   &__item {
     grid-area: 1 / 1;

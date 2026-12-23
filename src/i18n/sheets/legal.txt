@@ -19,8 +19,8 @@ v Privacy, voorwaarden en dankwoord
 = A free hobby game that keeps your data in your own browser. Everything else, in plain words.
 v Een gratis hobbyspel dat je gegevens in je eigen browser houdt. De rest, in gewone woorden.
 
-= Last updated 2 November 2026
-v Laatst bijgewerkt op 2 november 2026
+= Last updated 23 December 2026
+v Laatst bijgewerkt op 23 december 2026
 
 = cookies
 v cookies
@@ -31,8 +31,8 @@ v trackers of advertenties
 = to pay, ever
 v te betalen, nu en altijd
 
-= place your data lives: your browser
-v plek waar je gegevens staan: je browser
+= place your progress lives: your browser
+v plek waar je vooruitgang staat: je browser
 
 = On this page
 v Op deze pagina
@@ -157,8 +157,8 @@ v Ga naar het tabblad Spel.
 = Press Delete my data, then press it again.
 v Druk op Wis mijn gegevens en druk dan nog een keer.
 
-= It removes your player, record, tokens, items and settings from this browser and starts the game fresh. Clearing this site's data in your browser does the same.
-v Dat wist je speler, palmares, jetons, spullen en instellingen uit deze browser en start het spel opnieuw. De gegevens van deze site wissen in je browser doet hetzelfde.
+= It removes your player, record, tokens, items, settings and the offline copy from this browser and starts the game fresh. Clearing this site's data in your browser does the same.
+v Dat wist je speler, palmares, jetons, spullen, instellingen en de offline kopie uit deze browser en start het spel opnieuw. De gegevens van deze site wissen in je browser doet hetzelfde.
 
 = Free to play, for fun, as it is.
 v Gratis, voor de fun, zoals het is.
@@ -229,11 +229,17 @@ v de camera draaien, kantelen en zoomen
 = Made by hand, built on open source.
 v Met de hand gemaakt, gebouwd op open source.
 
-= The game's code, art and characters, and the house trio's tunes, are © Darko Boesmans.
-v De code, tekeningen en personages van het spel, en de deuntjes van het huistrio, zijn © Darko Boesmans.
+= The game's code, art and characters, and the house trio's tunes, are © Darko Boesmans. All rights reserved: look and learn, but ask before you use any of it.
+v De code, tekeningen en personages van het spel, en de deuntjes van het huistrio, zijn © Darko Boesmans. Alle rechten voorbehouden: kijk en leer gerust, maar vraag het voor je er iets van gebruikt.
 
 = The licence texts ship with the game. The jukebox plays records by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. For the jukebox they are shortened to at most three and a half minutes and mixed to mono.
 v De licentieteksten zitten bij het spel. De jukebox speelt platen van Kevin MacLeod (incompetech.com), met een Creative Commons-licentie: Naamsvermelding 4.0. Voor de jukebox zijn ze ingekort tot hoogstens drie en een halve minuut en naar mono gemengd.
 
 = The café you hear is two real rooms recorded by Joseph Sardin and Axeline T. for BigSoundBank, given to the public domain (CC0). For the game a minute of each is cut out, mixed to mono and evened out.
 v Het café dat je hoort zijn twee echte zalen, opgenomen door Joseph Sardin en Axeline T. voor BigSoundBank en vrijgegeven in het publieke domein (CC0). Voor het spel is van elk een minuut uitgeknipt, naar mono gemengd en gelijkmatig gemaakt.
+
+= Playing without internet
+v Spelen zonder internet
+
+= Turn on Play without internet in the settings, or put the game on your home screen, and your browser keeps a copy of the game's own files, plus the records you have heard. That copy holds nothing about you and is only there because you asked for it. Turn the switch off, or press Delete my data, and it is gone. On your home screen a new copy is made at the next start, unless the switch is off.
+v Zet Spelen zonder internet aan in de instellingen, of zet het spel op je beginscherm, en je browser bewaart een kopie van de bestanden van het spel, plus de platen die je gehoord hebt. In die kopie staat niets over jou en ze is er alleen omdat je erom vroeg. Zet de schakelaar uit, of druk op Wis mijn gegevens, en ze is weg. Op je beginscherm komt er bij de volgende start een nieuwe kopie, tenzij de schakelaar uit staat.
