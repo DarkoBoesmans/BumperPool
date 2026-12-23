@@ -1,6 +1,7 @@
 // A 32 x 32 pixel portrait, in the spirit of a PS2 character select. The background glows in the grade colour.
 // The canvas is always square: the caller sizes it with CSS.
 import { GRADES } from "../data/grades";
+import type { CueLook } from "../data/shop";
 import type { Grade, Look } from "../types";
 
 export interface Sitter {
@@ -244,4 +245,60 @@ function hat(r: Rect, L: Look): void {
       r(10, 7, 12, 3, h);
       break;
   }
+}
+
+/** you from head to toe, cue in hand, on a canvas 32 wide and 56 high: the bust above with a body under it */
+export function paintFigure(cv: HTMLCanvasElement, o: Sitter, cue?: CueLook): void {
+  paintPortrait(cv, o);
+  const c = cv.getContext("2d")!,
+    L = o.look,
+    S = cv.width / 32,
+    G: Grade = GRADES.find((g) => g.id === o.grade) || GRADES[0];
+  const r = (x: number, y: number, w: number, h: number, col: string) => {
+    c.fillStyle = col;
+    c.fillRect(x * S, y * S, w * S, h * S);
+  };
+  const frame = L.frame || "straight",
+    w = Math.round(8 * L.build * (frame === "broad" ? 1.1 : frame === "curvy" ? 0.92 : 1)),
+    hip = Math.round(7 * L.build * (frame === "curvy" ? 1.15 : 1)),
+    left = 16 - w,
+    skirt = L.bottom === "skirt";
+  r(0, 32, 32, 24, G.bg);
+  r(0, 52, 32, 4, "rgba(0,0,0,.35)"); // the floor
+  for (let y = 32; y < 56; y += 2) r(0, y, 32, 1, "rgba(0,0,0,.12)");
+  // legs and shoes
+  const leg = Math.max(3, hip - 2);
+  for (const x of [16 - hip, 16 + hip - leg]) {
+    r(x, 42, leg, 11, skirt ? L.skin : L.pants);
+    r(x - 1, 52, leg + 1, 2, "#120a07");
+  }
+  if (skirt) for (let k = 0; k < 6; k++) r(16 - hip - (k >> 1), 41 + k, 2 * hip + (k >> 1) * 2, 1, L.pants);
+  else r(16 - hip, 41, 2 * hip, 4, L.pants);
+  // shirt, print, buttons, belt
+  r(left, 32, 2 * w, 9, L.shirt);
+  if (frame === "curvy") for (const x of [left, 16 + w - 1]) r(x, 35, 1, 4, G.bg);
+  if (L.pattern === "stripes") for (const y of [32, 36, 40]) r(left, y, 2 * w, 1, L.trim);
+  if (L.pattern === "check") for (let x = left; x < 16 + w; x += 3) r(x, 32, 1, 9, "rgba(0,0,0,.35)");
+  if (L.pattern === "flowers")
+    for (const [x, y] of [
+      [11, 33],
+      [19, 35],
+      [13, 38],
+    ])
+      r(x, y, 2, 2, L.trim);
+  r(15, 32, 2, 9, L.pattern === "tux" ? "#f4f0e8" : "rgba(0,0,0,.22)");
+  r(16 - hip, 40, 2 * hip, 1, "#1a0f0a");
+  // arms down, a hand on the cue
+  for (const x of [left - 4, 16 + w]) {
+    r(x, 32, 4, 9, L.shirt);
+    r(x + (x < 16 ? 3 : 0), 32, 1, 9, "rgba(0,0,0,.25)");
+    r(x, 41, 3, 3, L.skin);
+  }
+  if (!cue) return;
+  const x = Math.min(30, 16 + w + 3);
+  r(x, 12, 1, 26, cue.shaft);
+  r(x, 11, 1, 1, "#4f97ff");
+  r(x, 38, 2, 1, cue.ring);
+  r(x, 39, 2, 15, cue.butt);
+  r(x - 1, 41, 3, 3, L.skin);
 }

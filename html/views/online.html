@@ -1,47 +1,58 @@
 <div class="c-view" data-view="online" hidden>
   <h2 class="c-view__title">Play online</h2>
-  <div class="c-online c-view__body">
-    <label class="c-field"
-      ><span class="c-field__label">Your name in the café</span
-      ><input class="c-field__input" id="nOnline" maxlength="20" autocomplete="nickname"
-    /></label>
-    <section class="c-online__card" aria-labelledby="hOpen">
-      <h3 class="c-online__head" id="hOpen">Your café</h3>
-      <p class="c-online__text">
-        Open it and share the code. Up to four: two at the table, the others chalk their name on the board and play the
-        winner.
-      </p>
-      <button class="c-toggle" type="button" role="switch" id="cafeOpen" aria-checked="true">
-        <span class="c-toggle__text"
-          ><b class="c-toggle__title">In the list of open cafés</b
-          ><small class="c-toggle__desc">Off: only people with the code get in</small></span
-        ><i class="c-toggle__switch"></i>
-      </button>
-      <button class="c-btn c-btn--cta" type="button" id="btnOpenCafe">
-        <span class="c-btn__label">Open my café</span>
-      </button>
-    </section>
-    <section class="c-online__card" aria-labelledby="hCode">
-      <h3 class="c-online__head" id="hCode">Join with a code</h3>
-      <div class="c-online__join">
-        <input
-          class="c-field__input c-online__code"
-          id="cafeCode"
-          maxlength="4"
-          autocomplete="off"
-          autocapitalize="characters"
-          spellcheck="false"
-          aria-labelledby="hCode"
-          placeholder="KX7P"
-          data-enter="#btnJoinCode"
-        />
-        <button class="c-btn" type="button" id="btnJoinCode"><span class="c-btn__label">Walk in</span></button>
+  <div class="c-online c-view__body c-view__body--fit">
+    <div class="c-online__who">
+      <label class="c-field"
+        ><span class="c-field__label">Your name in the café</span
+        ><input class="c-field__input" id="nOnline" maxlength="20" autocomplete="nickname"
+      /></label>
+      <div class="c-tabs" role="tablist" aria-label="Play online">
+        <button class="c-tabs__tab" type="button" role="tab" id="tbJoin" aria-controls="tpJoin" aria-selected="true">
+          Walk in
+        </button>
+        <button class="c-tabs__tab" type="button" role="tab" id="tbOpen" aria-controls="tpOpen" aria-selected="false">
+          Your café
+        </button>
       </div>
-    </section>
-    <section class="c-online__card" aria-labelledby="hList">
-      <h3 class="c-online__head" id="hList">Open cafés</h3>
-      <ul class="c-online__list" id="cafeList" aria-live="polite"></ul>
-    </section>
+    </div>
+    <div class="o-stack">
+      <section class="o-stack__item c-online__card" id="tpOpen" role="tabpanel" aria-labelledby="tbOpen">
+        <p class="c-online__text">
+          Open it and share the code. Up to four: two at the table, the others chalk their name on the board and play
+          the winner.
+        </p>
+        <button class="c-toggle" type="button" role="switch" id="cafeOpen" aria-checked="true">
+          <span class="c-toggle__text"
+            ><b class="c-toggle__title">In the list of open cafés</b
+            ><small class="c-toggle__desc" id="cafeOpenDesc">On: anyone can walk in</small></span
+          ><i class="c-toggle__switch"></i>
+        </button>
+        <button class="c-btn c-btn--cta" type="button" id="btnOpenCafe">
+          <span class="c-btn__label">Open my café</span>
+        </button>
+      </section>
+      <section class="o-stack__item c-online__card" id="tpJoin" role="tabpanel" aria-labelledby="tbJoin">
+        <h3 class="c-online__head" id="hCode">Join with a code</h3>
+        <div class="c-online__join">
+          <input
+            class="c-field__input c-online__code"
+            id="cafeCode"
+            maxlength="4"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            aria-labelledby="hCode"
+            placeholder="KX7P"
+            data-enter="#btnJoinCode"
+          />
+          <button class="c-btn" type="button" id="btnJoinCode"><span class="c-btn__label">Walk in</span></button>
+        </div>
+        <h3 class="c-online__head" id="hList">Open cafés</h3>
+        <div class="o-pages">
+          <ul class="o-pages__box c-online__list" id="cafeList" aria-live="polite" data-paged></ul>
+        </div>
+      </section>
+    </div>
     <p class="c-note">
       Your name, your player's look and the game go to the others in the café through Supabase, on servers in Frankfurt.
       Nothing is kept. <a href="legal.html#online" target="_blank" rel="noopener">Privacy</a>

@@ -1,0 +1,17 @@
+// The settings' tabs: a column of sliders, switches and choices; a heading stays with what it is about.
+@use "../settings/tokens" as *;
+@use "../tools/mixins" as *;
+
+.c-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 9px;
+  &__group {
+    display: grid;
+    gap: 6px;
+  }
+  @include short {
+    gap: 6px;
+  }
+}

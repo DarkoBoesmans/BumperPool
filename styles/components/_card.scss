@@ -79,6 +79,13 @@
     transform: rotate(-14deg);
     opacity: 0;
     pointer-events: none;
+    @include below($bp-phone) {
+      right: 2px;
+      padding: 1px 4px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      border-width: 2px;
+    }
   }
   &:hover {
     transform: translateY(-3px);

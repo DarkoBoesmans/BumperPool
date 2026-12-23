@@ -5,7 +5,7 @@
 import type { Insets } from "../render/camera";
 
 export const room: Insets = { l: 0, t: 0, r: 0, b: 0 };
-const BLOCKS = [".c-scoreboard", ".c-ribbon", ".c-rail", ".c-spin"];
+const BLOCKS = [".c-scoreboard", ".c-ribbon", ".c-rail", ".c-spin", ".c-coach"];
 let next = 0;
 
 export function measureRoom(now: number, top: boolean): void {

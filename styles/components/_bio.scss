@@ -100,21 +100,38 @@
     }
   }
   @include below($bp-tablet) {
-    height: clamp(150px, 24vh, 210px);
+    // the same height for everyone, so the portraits above never move
+    height: 210px;
+    &__text,
     &__traits,
-    &__help {
+    &__help,
+    &__rec {
       display: none;
     }
   }
   @include short {
     height: auto;
-    &__text {
-      -webkit-line-clamp: 3;
-    }
+    &__text,
+    &__rec,
     &__traits,
     &__help,
     &__style {
       display: none;
+    }
+  }
+  @include below($bp-phone) {
+    height: 176px;
+    padding: $s2 $s3;
+    gap: 5px;
+    &__name {
+      font-size: 22px;
+    }
+  }
+  @include short {
+    height: auto;
+    padding: $s2 $s3;
+    &__name {
+      font-size: 19px;
     }
   }
   @include calm {

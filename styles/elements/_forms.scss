@@ -1,4 +1,4 @@
-// Range inputs: an amber-to-oxblood track with a diamond thumb.
+// Range inputs: a track filled up to its diamond thumb (--v, 0 to 100, set by ui/settings.ts).
 @use "../settings/tokens" as *;
 
 input[type="range"] {
@@ -9,12 +9,12 @@ input[type="range"] {
   cursor: pointer;
   &::-webkit-slider-runnable-track {
     height: 8px;
-    background: linear-gradient(90deg, var(--accent), $ox);
+    background: linear-gradient(90deg, var(--accent) calc(var(--v, 50) * 1%), rgba(31, 21, 14, 0.16) 0);
     border: 1px solid var(--line);
   }
   &::-moz-range-track {
     height: 8px;
-    background: linear-gradient(90deg, var(--accent), $ox);
+    background: linear-gradient(90deg, var(--accent) calc(var(--v, 50) * 1%), rgba(31, 21, 14, 0.16) 0);
     border: 1px solid var(--line);
   }
   &::-webkit-slider-thumb {

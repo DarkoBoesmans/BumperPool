@@ -1,4 +1,5 @@
-// How to play: one idea per slide, drawn with the same code as the cloth.
+// How to play: one idea per slide, drawn with the same code as the cloth. It opens on the three you need for a first
+// game; the whole book is one button away.
 import { START } from "../core/table";
 import { t } from "../i18n";
 import { drawTable, type ClothOpts } from "../render/cloth";
@@ -225,14 +226,17 @@ const SLIDES: Slide[] = [
   },
   {
     title: "Make yourself at home",
-    text: "The buttons top left: a cigar (1) fills the room with smoke, so the regulars aim worse and you see less. Whisky (2) blurs your view but stretches your aim line. Chalk (3) gives full spin without a miscue, but the dust makes your ball cling to the first ball it hits.",
+    text: "The buttons on the left: a cigar (1) fills the room with smoke, so the regulars aim worse and you see less. Whisky (2) blurs your view but stretches your aim line. Chalk (3) gives full spin without a miscue, but the dust makes your ball cling to the first ball it hits.",
     why: "Pull off a trick shot (off a cushion or a post, a combination, from the far end) and you thank the table: knock twice (4). Lose a game 5-0 and you crawl under the table, onto the Wall of Shame. House rules.",
   },
 ];
 
-let slide = 0;
+/** the goal, the shot, the foul everybody makes */
+const QUICK = [0, 1, 7].map((i) => SLIDES[i]);
+let slides = QUICK,
+  slide = 0;
 function draw(): void {
-  const s = SLIDES[slide],
+  const s = slides[slide],
     cv = $<HTMLCanvasElement>("#tutCanvas"),
     c = cv.getContext("2d")!,
     k = Math.min(cv.width / 2080, cv.height / 1180);
@@ -244,35 +248,33 @@ function draw(): void {
   c.fillStyle = "#16574f";
   c.fillRect(-930, -480, 1860, 960);
   drawTable(c, { lines: true, zone: s.zone, balls: s.balls, arrows: s.arrows });
-  $("#tutStep").textContent = `${slide + 1} / ${SLIDES.length}`;
+  $("#tutStep").textContent = `${slide + 1} / ${slides.length}`;
   $("#tutTitle").textContent = t(s.title);
   $("#tutText").textContent = t(s.text);
   $("#tutWhy").textContent = s.why ? t(s.why) : "";
-  $("#tutDots").innerHTML = SLIDES.map((_, i) => `<i class="c-tutorial__dot${i === slide ? " is-on" : ""}"></i>`).join(
-    "",
-  );
-  $<HTMLButtonElement>("#tutBack").disabled = slide === 0;
-  $("#tutNext .c-btn__label").textContent = t(slide === SLIDES.length - 1 ? "Done" : "Next");
+  $("#tutDots").innerHTML = slides
+    .map((_, i) => `<i class="c-tutorial__dot${i === slide ? " is-on" : ""}"></i>`)
+    .join("");
+  $("#tutNext .c-btn__label").textContent = t(slide === slides.length - 1 ? "Done" : "Next");
+  $("#tutSkip .c-btn__label").textContent = slides === QUICK ? t("All {n} steps", { n: SLIDES.length }) : t("Skip");
 }
+const leave = (): void => {
+  slides = QUICK;
+  slide = 0;
+  showView("home");
+};
+const go = (to: number): void => {
+  if (!slides[to]) return leave(); // before the first or past the last
+  slide = to;
+  draw();
+};
 export function initTutorial(): void {
-  $("#tutNext").addEventListener("click", () => {
-    if (slide < SLIDES.length - 1) {
-      slide++;
-      draw();
-    } else {
-      slide = 0;
-      showView("home");
-    }
-  });
-  $("#tutBack").addEventListener("click", () => {
-    if (slide > 0) {
-      slide--;
-      draw();
-    }
-  });
+  $("#tutNext").addEventListener("click", () => go(slide + 1));
+  $("#tutBack").addEventListener("click", () => go(slide - 1));
   $("#tutSkip").addEventListener("click", () => {
-    slide = 0;
-    showView("home");
+    if (slides !== QUICK) return leave();
+    slides = SLIDES;
+    go(0);
   });
 }
 views.tutorial = draw;

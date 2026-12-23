@@ -3,36 +3,73 @@
 @use "../tools/mixins" as *;
 
 .c-tutorial {
+  // the words take what they need, the drawing gets all the rest
   &__canvas {
-    display: block;
+    flex: 1 1 0;
+    min-height: 0;
     width: auto;
-    height: auto;
     max-width: 100%;
-    max-height: min(48vh, 440px); // the tutorial has the wide poster: the drawing gets the room
+    max-height: 480px;
     margin: 0 auto;
-    border: 2px solid $poster-ink;
-    @include short {
-      max-height: 30vh;
+    aspect-ratio: 92 / 52;
+    object-fit: contain;
+    outline: 2px solid $poster-ink;
+    outline-offset: -2px;
+  }
+  @include upright {
+    &.c-view__body {
+      justify-content: center;
+    }
+    &__canvas {
+      flex: 0 1 auto;
     }
   }
-  &__text,
-  &__why {
-    max-width: 680px; // a readable line under the drawing, not the full width of the poster
+  &__words {
+    flex: none;
+    width: min(680px, 100%); // a readable line under the drawing, not the full width of the poster
+    min-height: 9.5em;
     margin-inline: auto;
   }
-  &__text {
-    margin-top: $s3;
-    margin-bottom: $s2;
-    min-height: 4.6em;
-    font: 400 16px/1.6 $f-serif;
-    @include short {
+  // a phone on its side: the drawing left, the words right
+  @include short {
+    &.c-view__body {
+      flex-direction: row;
+      align-items: center;
+    }
+    &__canvas {
+      flex: 1 1 38%;
+      @media (max-height: 340px) {
+        flex-basis: 28%;
+      }
+      min-width: 0;
+      height: auto;
+      max-height: 100%;
+    }
+    &__words {
+      flex: 1 1 62%;
+      @media (max-height: 340px) {
+        flex-basis: 72%;
+      }
       min-height: 0;
+    }
+  }
+  &__text {
+    margin: 0 0 $s2;
+    font: 400 16px/1.55 $f-serif;
+    @include below($bp-phone) {
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    @media (max-width: $bp-phone) and (max-height: 620px) {
       font-size: 13px;
+      line-height: 1.35;
+    }
+    @include short {
+      font-size: 13.5px;
     }
   }
   &__why {
-    margin: 0 auto;
-    min-height: 3em;
+    margin: 0;
     padding-left: $s3;
     border-left: 3px solid $poster-red;
     font: italic 400 15px/1.5 $f-serif;
@@ -40,11 +77,25 @@
     &:empty {
       display: none;
     }
-    @media (max-height: $bp-low) {
-      min-height: 0;
+    @include below($bp-phone) {
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+    @media (max-width: $bp-phone) and (max-height: 620px) {
+      font-size: 12.5px;
+      line-height: 1.35;
     }
     @include short {
-      display: none;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+  }
+  // the lowest phones on their side
+  @media (max-height: 340px) {
+    &__text,
+    &__why {
+      font-size: 12px;
+      line-height: 1.3;
     }
   }
   &__progress {
@@ -52,6 +103,15 @@
     align-items: center;
     justify-content: center;
     gap: 14px;
+    // a phone on its side: only the count, beside the title
+    @include short {
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      .c-tutorial__dots {
+        display: none;
+      }
+    }
   }
   &__dots {
     display: flex;

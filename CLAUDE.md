@@ -4,7 +4,7 @@ Belgian tap billiards (golfbiljart) in browser. Rules: GZV spelreglement 2026-20
 
 ## Stack
 - TypeScript strict, three.js 0.128.0 from npm, Dart Sass, bun. Only open source, local tools.
-- `bun run dev` watch server, `bun run build` to `dist/` (index.html, legal.html + legal.js, 404.html, og.jpg, robots.txt, sitemap.xml, music/, licenses/), `bun run check` tsc, `bun test`, `bun run format` prettier.
+- `bun run dev` watch server, `bun run build` to `dist/` (index.html, legal.html + legal.js, 404.html, share.jpg, cafe.jpg, icons/, robots.txt, sitemap.xml, app.webmanifest, music/, licenses/), `bun run check` tsc, `bun test`, `bun run format` prettier.
 - Page markup in `html/` partials, pulled into `index.html` by `<!-- include: html/x.html -->` at build. No inline styles except data-driven CSS vars.
 - GitHub Pages via `.github/workflows/pages.yml` (Source: GitHub Actions): https://darkoboesmans.github.io/BumperPool/. PRs run check/test/build; deploy only from `main`. Actions pinned to SHA + tag comment.
 
@@ -28,12 +28,13 @@ Belgian tap billiards (golfbiljart) in browser. Rules: GZV spelreglement 2026-20
 - Café sound: recorded beds per mood (`src/data/beds.ts`, BigSoundBank CC0, `bun tools/beds.ts` fetches into `music/`, credits in `legal.html`), looped with overlapping soft edges (`src/audio/beds.ts`). No synthesised noise.
 - Pint between shots: model in `src/core/tap.ts` (tested), dialog `src/ui/tap.ts` + `html/tap.html`, offered on the regular's turn (`maybeOrder`), max two per match, pauses the game (`blocked()`), tips in tokens. First step of the landlord evening.
 - Many small static meshes of one kind: merge them with vertex colours (`src/cafe/bottles.ts`).
+- Can't show the game (404, no JavaScript, no WebGL, crash at boot): one look, `c-lost` (`styles/components/_lost.scss`, `src/ui/lost.ts`). Link preview: `share.jpg` + tags in `index.html`, Dutch; new picture = new file name (chat apps cache).
 - Reduced motion: `calm` (`src/render/renderer.ts`): no drift, still grain, no ambient smoke. CSS: `calm` mixin.
 
 ## Styles
 - `styles/` ITCSS layers: settings, tools, generic, elements, objects (`o-`), components (`c-`), utilities (`u-`).
 - BEM: `c-block__element--modifier`. State: `is-` classes.
-- Start menu: one fixed panel height, nothing jumps on select. One scroller per view (`c-view__body`, shop grid) with `more-below` fade. Hover = motion (lift, slide, bar), never colour alone.
+- Start menu: one fixed panel height, nothing jumps on select. Think phone game / PWA: menus never scroll unless there is no other way (only `legal.html` does). First a tighter layout (`below`, `short`, `max-height` queries), then pages: `data-paged` on the box (`src/ui/pager.ts`, `o-pages`, `c-pager`; items stay whole, swipe or arrows). Check 320x568 up to 1440x900 and phones on their side, in all three languages. Hover = motion (lift, slide, bar), never colour alone.
 
 ## Privacy, a11y
 - No cookies, analytics, ads, third-party scripts or embeds. Only `tjoepbiljart.*` localStorage via `src/profile/store.ts` (strictly necessary; old `golfbiljart.*` moved once). New storage or tracking: update `legal.html` first, ask consent if not strictly necessary.

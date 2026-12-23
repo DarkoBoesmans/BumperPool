@@ -2,55 +2,44 @@
 @use "../settings/tokens" as *;
 @use "../tools/mixins" as *;
 
-// One scroller only: the grid takes whatever height the poster has left and scrolls inside, the tabs and the notes
-// stay put, so every tab looks the same size whatever it holds.
+// The shelf takes whatever height the poster has left and turns pages, so every tab looks the same size whatever it
+// holds. The small print is the last thing on the last page.
 .c-shop {
-  display: flex;
-  flex-direction: column;
-  gap: $s3;
-  > * {
-    flex: none;
-  }
   &__head {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: $s3;
-  }
-  &__tabs {
-    flex: 1;
+    .c-view__title {
+      grid-column: 2;
+    }
+    .c-wallet {
+      justify-self: end;
+    }
+    @include below($bp-phone) {
+      grid-template-columns: 1fr auto;
+      .c-view__title {
+        grid-column: 1;
+        text-align: left;
+      }
+    }
   }
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     align-content: start;
     gap: $s2;
-    .c-shop > & {
-      flex: 1 1 0;
+    padding: 0 4px 4px 0; // the equipped card's hard shadow
+    @include short {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    min-height: 140px;
-    overflow-y: auto;
-    padding-right: 8px; // the cards keep their distance from the bar
-    scrollbar-gutter: stable; // and every tab has the same width, scrolling or not
-    @include scroller;
-    @include more-below;
   }
   &__note {
+    grid-column: 1 / -1;
     margin: 0;
     font: italic 400 12px/1.5 $f-serif;
     color: var(--ink-3);
     text-align: center;
-    @include short {
-      display: none;
-    }
-  }
-  @include below($bp-phone) {
-    &__head {
-      flex-direction: column-reverse;
-      align-items: stretch;
-    }
-    &__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 }
 .c-wallet {
@@ -63,56 +52,77 @@
   font: 400 20px $f-display;
   letter-spacing: 0.04em;
   white-space: nowrap;
+  @include short {
+    padding: 3px 10px;
+    font-size: 17px;
+  }
   span {
     font: italic 400 12px $f-serif;
     color: $paper;
   }
 }
-// one item: a swatch of what it looks like, its name, a line, and buy or equip
+// one item: a picture of it, its name, a line, and buy or equip
 .c-item {
   display: grid;
-  grid-template-columns: 44px 1fr;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: start;
   column-gap: $s2;
-  row-gap: 2px;
-  padding: $s2;
+  row-gap: 1px;
+  min-height: 82px;
+  padding: 7px;
   border: 2px solid $poster-ink;
   background: rgba(255, 255, 255, 0.3);
-  &__swatch {
-    grid-row: 1 / 4;
-    width: 44px;
-    height: 44px;
+  @include short {
+    min-height: 0;
+    padding: 4px 6px;
+    .c-btn {
+      min-height: 34px;
+    }
+  }
+  &__art {
+    grid-row: 1 / 5;
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
     border: 2px solid $poster-ink;
-    background: var(--c, #ccc);
   }
   // the whole name, on two lines if it must: a cut-off name in a shop is a price tag you can't read
   &__name {
-    @include display(15px, 0.04em);
+    grid-column: 2 / 4;
+    @include display(16px, 0.04em);
     line-height: 1.05;
     overflow-wrap: anywhere;
-    hyphens: auto;
-  }
-  @include below($bp-phone) {
-    grid-template-columns: 32px 1fr;
-    &__swatch {
-      width: 32px;
-      height: 32px;
-    }
   }
   &__desc {
-    font: italic 400 11.5px/1.35 $f-serif;
+    grid-column: 2 / 4;
+    font: italic 400 12px/1.3 $f-serif;
     color: var(--ink-2);
+    @media (max-height: 340px) {
+      display: none;
+    }
   }
   &__goal {
-    font: 700 10.5px/1.3 $f-ui;
-    letter-spacing: 0.06em;
+    grid-column: 2 / 4;
+    font: 700 10.5px/1.25 $f-ui;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: #74490c;
   }
   &__act {
-    grid-column: 1 / 3;
+    grid-column: 2 / 4;
     justify-self: end;
-    margin-top: 4px;
+    margin-top: 3px;
+    // not now: greyed print on a dashed line, still easy to read
+    .c-btn:disabled {
+      opacity: 1;
+      color: var(--ink-2);
+      &::before {
+        background: none;
+        border: 1.5px dashed var(--ink-3);
+        box-shadow: none;
+      }
+    }
   }
   &.is-equipped {
     box-shadow: 4px 4px 0 $poster-ink;
@@ -131,6 +141,7 @@
 
 // how many hidden items wait behind the arcade code
 .c-shop__secret {
+  grid-column: 1 / -1;
   margin: 0;
   padding: 6px $s3;
   border: 1.5px dashed $poster-ink;

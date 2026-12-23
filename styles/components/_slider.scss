@@ -27,7 +27,11 @@
     color: var(--accent);
   }
   @include below($bp-phone) {
-    grid-template-columns: 1fr 1.2fr 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 36px;
+    @media (max-width: $bp-tiny) {
+      gap: $s2;
+      font-size: 12.5px;
+    }
   }
   @media (max-height: $bp-low) {
     min-height: 32px;
@@ -43,6 +47,7 @@
 // the picture tab: a slider per effect, two columns on a short screen
 .c-fx {
   display: grid;
+  align-content: start;
   gap: 2px;
   @include short {
     grid-template-columns: 1fr 1fr;

@@ -8,12 +8,15 @@
 html,
 body {
   overflow: hidden;
+  overscroll-behavior: none; // no pull to refresh, no rubber band: this is a game
   background: $ink;
   color: var(--ink);
 }
 body {
   font: 500 15px/1.45 $f-ui;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; // two quick taps are two taps, not a zoom
 }
 :focus-visible {
   outline: 3px solid var(--gold);

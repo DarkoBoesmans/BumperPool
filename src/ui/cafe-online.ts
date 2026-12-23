@@ -1,4 +1,4 @@
-// Online play on screen: the menu's three cards (open your café, walk in with a code, the list of open cafés) and,
+// Online play on screen: the menu's two tabs (walk in with a code or from the list, open your own café) and,
 // in the match drawer, the café's code to share, doubles for the leader and the door out.
 import { G } from "../core/state";
 import { net, board, leader, online, openCafe, joinCafe, setDoubles, MAX } from "../net/online";
@@ -7,6 +7,7 @@ import { me, myName } from "../profile/profile";
 import { $, esc } from "./dom";
 import { t, onLang } from "../i18n";
 import { views } from "./menu";
+import { initTabs } from "./tabs";
 
 let cafes: Listing[] = [];
 
@@ -79,7 +80,16 @@ export function initOnlineMenu(go: (walkIn: () => Promise<unknown>) => Promise<v
     }).catch((e) => fail(e));
   };
   onLang(drawList);
-  open.addEventListener("click", () => open.setAttribute("aria-checked", String(open.ariaChecked !== "true")));
+  const caption = () =>
+    ($("#cafeOpenDesc").textContent = t(
+      open.ariaChecked === "true" ? "On: anyone can walk in" : "Off: only people with the code get in",
+    ));
+  open.addEventListener("click", () => {
+    open.setAttribute("aria-checked", String(open.ariaChecked !== "true"));
+    caption();
+  });
+  onLang(caption);
+  initTabs($("[data-view=online] [role=tablist]"));
   $("#btnOpenCafe").addEventListener("click", (e) =>
     busy(e.currentTarget as HTMLButtonElement, () => openCafe(who(), me.look, open.ariaChecked === "true")),
   );

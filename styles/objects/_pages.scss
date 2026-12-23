@@ -1,0 +1,29 @@
+// A box whose contents turn pages instead of scrolling (ui/pager.ts). The box takes the height that is left; the
+// arrows under it only show when there is more than one page. Its own scrolling is the last resort: a page zoomed in
+// so far that a single item no longer fits.
+@use "../settings/tokens" as *;
+
+.o-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  &.o-stack__item {
+    display: flex;
+  }
+  &__box {
+    position: relative; // the pager reads offsetTop from here
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    grid-auto-rows: max-content; // never squeeze a card to its min-height: turn the page
+  }
+}
+[data-paged] {
+  position: relative;
+  > .is-away {
+    display: none !important;
+  }
+}
