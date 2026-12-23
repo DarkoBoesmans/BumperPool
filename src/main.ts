@@ -33,6 +33,7 @@ import { showView, redrawView, type View } from "./ui/menu";
 import { initLang } from "./ui/lang";
 import { initNowPlaying } from "./ui/nowplaying";
 import { initTitle } from "./ui/title";
+import { lost } from "./ui/lost";
 import { story, renderStory } from "./ui/story";
 import { roster, renderRoster, pickedOpponent, pickOpponent } from "./ui/roster";
 import { onMeSaved } from "./ui/maker";
@@ -216,12 +217,7 @@ function wireGame(): void {
 function boot(): void {
   newMatch("local", { names: [t("Player {n}", { n: 1 }), t("Player {n}", { n: 2 })] });
   if (!initScene($("#stage"))) {
-    const p = Object.assign(document.createElement("p"), {
-      className: "c-stage__nogl",
-      textContent: t("This device does not support WebGL, which the 3D café needs."),
-    });
-    $("#stage").replaceChildren(p);
-    $("#title").hidden = true;
+    lost("nogl");
     return;
   }
   S.lines = app.set.lines;
@@ -274,4 +270,9 @@ function boot(): void {
     };
   requestAnimationFrame(frame);
 }
-boot();
+try {
+  boot();
+} catch (e) {
+  console.error(e);
+  lost("crash");
+}

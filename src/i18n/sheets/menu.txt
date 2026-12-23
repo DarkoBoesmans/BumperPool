@@ -21,6 +21,30 @@ a Doar zen drie legenden binnengekomen
 v Dit toestel ondersteunt geen WebGL, en dat heeft het 3D-café nodig.
 a Dit toestel kan gene WebGL, en da heeft 't 3D-cafeeke nodig.
 
+= No light over the table
+v Geen licht boven de tafel
+a Gien licht boven den toffel
+
+= The lamp went out
+v De lamp is uitgevallen
+a De lamp is oitgevallen
+
+= Something went wrong while the café was opening. That is on us, not on you.
+v Er ging iets mis toen het café openging. Dat ligt aan ons, niet aan jou.
+a Der is iet misgegoan as 't café openging. Da ligt aan ons, nie aan ou.
+
+= Turn on hardware acceleration in your browser's settings, or try another browser.
+v Zet hardwareversnelling aan in de instellingen van je browser, of probeer een andere browser.
+a Zet hardwareversnelling aan in d'instellingen van ouwen browser, of probeert nen anderen browser.
+
+= Try again. If it keeps happening, try another browser.
+v Probeer opnieuw. Blijft het misgaan, probeer dan een andere browser.
+a Probeert opnief. Blijft 't misgoan, probeert dan nen anderen browser.
+
+= Open the door again
+v Doe de deur weer open
+a Doe de deur were open
+
 = Beat {name}
 v Versla {name}
 a Klop {name}

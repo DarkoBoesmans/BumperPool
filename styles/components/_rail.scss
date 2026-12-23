@@ -193,6 +193,9 @@
     .c-hud:has(.c-power:not([hidden])) & {
       visibility: hidden;
     }
+    @include below($bp-tiny) {
+      grid-template-columns: repeat(4, 44px); // three rows, clear of the spin pad
+    }
   }
 }
 

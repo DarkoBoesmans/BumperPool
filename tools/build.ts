@@ -61,14 +61,15 @@ export async function buildAll({ minify = true } = {}): Promise<boolean> {
   await cp("node_modules/tslib/LICENSE.txt", `${OUT}/licenses/tslib.txt`);
   // the version from package.json goes on the page: the published game and your local build compare at a glance
   const { version } = JSON.parse(await readFile("package.json", "utf8"));
-  for (const file of ["index.html", "legal.html"]) {
+  for (const file of ["index.html", "legal.html", "404.html"]) {
     let html = (await page(file)).replaceAll("%VERSION%", version);
     if (!process.env.NO_CSP) html = html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    ${CSP}`);
     await writeFile(`${OUT}/${file}`, html);
   }
   await cp("fonts", `${OUT}/fonts`, { recursive: true });
-  await cp("og.jpg", `${OUT}/og.jpg`); // the picture for shared links
-  await cp("404.html", `${OUT}/404.html`); // GitHub Pages shows it for any address that doesn't exist
+  await cp("icons", `${OUT}/icons`, { recursive: true });
+  // the picture for shared links, and the café behind the error pages
+  for (const f of ["share.jpg", "cafe.jpg"]) await cp(f, `${OUT}/${f}`);
   for (const f of ["robots.txt", "sitemap.xml"]) await cp(f, `${OUT}/${f}`); // the two pages, for search engines
   await cp("music", `${OUT}/music`, { recursive: true }); // the jukebox's records and the café's rooms (tools/records.ts, beds.ts)
   console.log(`built ${OUT}/ in ${Math.round(performance.now() - t0)} ms`);

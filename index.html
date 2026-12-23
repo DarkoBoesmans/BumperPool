@@ -3,29 +3,54 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Tjoepbiljart</title>
+    <title>Tjoepbiljart: golfbiljart, Belgian tap billiards online</title>
     <meta
       name="description"
-      content="Belgian tap billiards in a smoky low-poly café. Beat every regular in town, from the old brown café to the championship hall."
+      content="Golfbiljart in een rokerig café: versla alle 18 stamgasten of speel online tegen vrienden. Belgian tap billiards, free in your browser, no account."
     />
     <meta name="theme-color" content="#0b0605" />
-    <!-- how a shared link looks: the published URL, a picture of the café, the same line as above -->
+    <!-- how a shared link looks. In Dutch: most people who get one are Flemish. New picture? New file name, or the
+         chat apps keep showing the old one -->
     <link rel="canonical" href="https://darkoboesmans.github.io/BumperPool/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tjoepbiljart" />
-    <meta property="og:title" content="Tjoepbiljart: Belgian tap billiards in a smoky café" />
+    <meta property="og:url" content="https://darkoboesmans.github.io/BumperPool/" />
+    <meta property="og:locale" content="nl_BE" />
+    <meta property="og:title" content="Tjoepbiljart: golfbiljart in je browser" />
     <meta
       property="og:description"
-      content="Beat every regular in town, from the old brown café to the championship hall. Free, in your browser."
+      content="Vijf ballen, acht paaltjes, één doel. Versla alle 18 stamgasten of daag je vrienden online uit. Gratis, zonder account."
     />
-    <meta property="og:image" content="https://darkoboesmans.github.io/BumperPool/og.jpg" />
+    <meta property="og:image" content="https://darkoboesmans.github.io/BumperPool/share.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23c8232d%22/%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%224%22 fill=%22%23ff8a7c%22/%3E%3C/svg%3E"
+    <meta
+      property="og:image:alt"
+      content="De naam Tjoepbiljart in rode letters boven een groene biljarttafel in een donker café"
     />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["VideoGame", "WebApplication"],
+        "name": "Tjoepbiljart",
+        "url": "https://darkoboesmans.github.io/BumperPool/",
+        "image": "https://darkoboesmans.github.io/BumperPool/share.jpg",
+        "description": "Golfbiljart (Belgian tap billiards) in a smoky low-poly café: beat all 18 regulars, or play a friend on one screen or online.",
+        "inLanguage": ["nl-BE", "en"],
+        "genre": ["Sports", "Billiards"],
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "gamePlatform": "Web browser",
+        "playMode": ["SinglePlayer", "MultiPlayer"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-96.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin />
@@ -33,6 +58,22 @@
     <script type="module" src="main.js"></script>
   </head>
   <body>
+    <noscript translate="no">
+      <section class="c-lost" lang="nl-BE">
+        <div class="c-lost__card c-poster">
+          <p class="c-lost__name">Tjoepbiljart</p>
+          <div class="c-lost__art" aria-hidden="true"></div>
+          <p class="c-lost__title">Het café is dicht</p>
+          <p class="c-lost__text">
+            JavaScript staat uit, en zonder kan het spel niet starten. Zet het aan en laad de pagina opnieuw.
+          </p>
+          <p class="c-lost__text c-lost__text--en" lang="en">
+            The café is closed: the game needs JavaScript. Turn it on and reload the page.
+          </p>
+          <a class="c-btn c-btn--cta c-lost__go" href="./"><span class="c-btn__label">Opnieuw laden</span></a>
+        </div>
+      </section>
+    </noscript>
     <!-- include: html/sprite.html -->
 
     <main class="o-app">

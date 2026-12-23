@@ -13,6 +13,7 @@
   }
   &__logo {
     margin: 0;
+    padding-bottom: 0.08em; // room for the tails of p and j above the ribbon
     font: 400 clamp(44px, min(8vw, 9.4vh), 76px) / 0.95 $f-poster;
     color: $poster-red;
     letter-spacing: -0.01em;

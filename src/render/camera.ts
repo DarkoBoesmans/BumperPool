@@ -7,6 +7,7 @@ import { S, rayAt, calm } from "./renderer";
 import { R } from "../core/table";
 import type { Color } from "../types";
 import { home, att } from "../core/table";
+import { introTurn } from "../core/sway";
 
 export type CamMode = "intro" | "free" | "top" | "player" | "replay";
 export interface ReplayCam {
@@ -19,8 +20,9 @@ export interface ReplayCam {
 export const camS = {
   mode: "intro" as CamMode,
   prev: "player" as CamMode,
-  /** the start screen's slow turn */
+  /** the start screen's slow turn, and which way it goes */
   az: 0.6,
+  turn: 1,
   replay: null as ReplayCam | null,
   iel: 0.36,
   idist: 1,
@@ -75,7 +77,8 @@ export function updateCamera(dt: number, vc: Color, portrait: boolean, room: Ins
     k = camS.replay.cut ? 1 : 1 - Math.pow(0.002, dt);
     camS.replay.cut = false;
   } else if (m === "intro") {
-    if (!calm && performance.now() > camS.hold) camS.az += dt * 0.08;
+    if (!calm && performance.now() > camS.hold)
+      camS.az += dt * 0.08 * (camS.turn = introTurn(camS.az, camS.turn, portrait));
     pos = orbit(camS.az, camS.iel, (portrait ? 4.4 : 3.4) * camS.idist);
     look.set(portrait ? 0 : -0.45, 0.1, 0);
     if (S.orbit?.intro) k = 1; // your hand turns it: follow it exactly, a lag would cut across the circle
