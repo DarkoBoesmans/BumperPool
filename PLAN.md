@@ -4,7 +4,7 @@ Level: Showcase-game, eigen stack (geen Next.js of Payload) · Start: bestaand p
 
 ## Volgende stap
 
-Darko: de PR van v0.17.1 mergen. De fixes staan pas live na de merge.
+Darko: PR #13 (v0.17.1) mergen. Daarna de PR van v0.17.2.
 
 ## Fases
 
@@ -20,7 +20,13 @@ Darko: de PR van v0.17.1 mergen. De fixes staan pas live na de merge.
   - [x] 404-link
   - [ ] Commit, PR, merge door Darko
   - [ ] Na een week controleren of Supabase wakker is gebleven
-- [ ] 2b. Volgende release: juryfixes 1 tot 10 (`.jury/tjoepbiljart-local/scorecard.md`, lokaal)
+- [ ] 2b. Release v0.17.2 (branch `claude/v0.17.2`)
+  - [x] Vijf jurypunten: muziekkaartje, logo, titelcamera, Press start, 404
+  - [x] Eén stijl voor 404, geen JavaScript, geen WebGL en een crash bij het opstarten
+  - [x] Linkvoorbeeld: nieuwe afbeelding, titels, beschrijvingen, iconen, JSON-LD
+  - [ ] Commit, PR, merge door Darko
+  - [ ] Na de merge: de link in WhatsApp sturen en het voorbeeld bekijken
+- [ ] 2c. Daarna: overige juryfixes (`.jury/tjoepbiljart-local/scorecard.md`, lokaal)
   - [ ] Eerlijke melding als online plat ligt (drie talen)
   - [ ] Namen voor de huidskleuren (drie talen)
 - [ ] 3. P3-punten uit de intake

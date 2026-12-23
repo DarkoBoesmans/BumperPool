@@ -17,15 +17,6 @@
       cursor: grabbing;
     }
   }
-  &__nogl {
-    position: fixed;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    color: var(--ink-2);
-    text-align: center;
-  }
 }
 .c-hud {
   transition: opacity 0.25s;
