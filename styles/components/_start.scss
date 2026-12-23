@@ -1,5 +1,5 @@
 // The start menu: a poster on the left with the café turning behind it. The layout shrinks to fit;
-// on a very small screen only the middle of a view (its __body) scrolls, the title and the buttons stay.
+// what is too much for a small screen turns pages (ui/pager.ts), it doesn't scroll.
 @use "../settings/tokens" as *;
 @use "../tools/mixins" as *;
 
@@ -31,6 +31,12 @@
     &--wide {
       width: min(1004px, 100%);
     }
+    @include short {
+      width: min(680px, 100%); // the short forms lie down with the phone
+      &--wide {
+        width: min(1004px, 100%);
+      }
+    }
     @include below($bp-phone) {
       height: 100%; // a phone gives the poster all of its height
       padding: 18px 14px 14px;
@@ -49,8 +55,7 @@
     padding-bottom: 8px;
   }
 }
-// one screen of the start menu: it fills the poster, the middle (__body) takes the room that is left and scrolls
-// inside itself, and the footer row with Back always sits on the bottom edge, in the same spot in every view
+// one screen of the start menu: it fills the poster, the middle (__body) takes the room that is left, and the footer row with Back always sits on the bottom edge, in the same spot in every view
 .c-view {
   display: flex;
   flex-direction: column;
@@ -67,24 +72,45 @@
     min-height: 0;
     overflow: auto;
     @include scroller;
-    @include more-below;
+    // a middle that lays out its own height: nothing in it is ever taller than the room there is
+    &--fit {
+      display: flex;
+      flex-direction: column;
+      gap: $s3;
+    }
+  }
+  > .o-pages {
+    flex: 1 1 auto;
   }
   > .o-row--foot,
   > .c-record {
     margin-top: auto;
   }
-  // the home screen has no middle part of its own: on a short screen the whole list scrolls, with room for focus rings
+  // the home screen fits every phone; only a page zoomed in beyond that scrolls. The margin leaves room for focus rings
   &[data-view="home"] {
     overflow-y: auto;
     @include scroller;
     margin-inline: -6px;
     padding-inline: 6px;
-    @include more-below;
+    // a phone on its side: the four games two by two, the languages beside the small print
+    @include short {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: space-between;
+      column-gap: $s3;
+      > .c-btn,
+      > .c-minis {
+        grid-column: 1 / -1;
+      }
+      > .c-legal-links {
+        align-self: center;
+      }
+    }
   }
   &__title {
     margin: 0 0 $s1;
     text-align: center;
-    font: 400 34px/1 $f-poster;
+    font: 400 clamp(25px, 7vw, 34px) / 1 $f-poster;
     color: $poster-red;
     text-shadow: 2px 2px 0 rgba(31, 21, 14, 0.18);
     @include short {
@@ -98,6 +124,9 @@
   text-align: center;
   font: italic 400 12.5px/1.5 $f-serif;
   color: var(--ink-3);
+  @media (max-width: $bp-phone) and (max-height: 720px) {
+    display: none;
+  }
   @include short {
     display: none;
   }
@@ -108,6 +137,10 @@
   text-align: center;
   font: 600 12px/1.6 $f-ui;
   color: var(--ink-3);
+  @include below($bp-phone) {
+    font-size: 11px;
+    line-height: 1.35;
+  }
   a {
     display: inline-block;
     padding-block: 4px; // 24 px tall: a finger can hit it
@@ -141,9 +174,10 @@
   .o-icon {
     color: var(--accent);
   }
+  white-space: nowrap;
   @include below($bp-phone) {
-    flex-basis: 100%;
-    justify-content: center;
+    padding: 0;
+    font-size: 13px;
   }
 }
 // a game to go back to: on a phone the record line makes room for Resume as well

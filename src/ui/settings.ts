@@ -26,15 +26,22 @@ const LOOKS: Record<string, Fx> = {
 };
 export type Applied = "fx" | "lines" | "cloth" | "clock";
 
+/** a slider at n of 100, its track filled up to the thumb */
+function setRange(i: HTMLInputElement, n: number): void {
+  i.value = String(n);
+  i.style.setProperty("--v", i.value);
+}
+
 /** returns open(on) for the settings dialog */
 export function initSettings(apply: (k: Applied) => void): (on: boolean) => void {
   for (const k of ["master", "fx", "amb", "music"] as Bus[]) {
     const i = $<HTMLInputElement>("#vol_" + k),
       o = $("#vol_" + k + "_v");
-    i.value = String(vol[k]);
+    setRange(i, vol[k]);
     o.textContent = String(vol[k]);
     i.addEventListener("input", () => {
       setVol(k, +i.value);
+      setRange(i, +i.value);
       o.textContent = i.value;
     });
   }
@@ -48,7 +55,7 @@ export function initSettings(apply: (k: Applied) => void): (on: boolean) => void
   };
   const syncFx = () => {
     for (const { k } of FX) {
-      $<HTMLInputElement>(`[data-fx="${k}"]`, box).value = String(app.set.fx[k]);
+      setRange($<HTMLInputElement>(`[data-fx="${k}"]`, box), app.set.fx[k]);
       $(`[data-fxv="${k}"]`, box).textContent = String(app.set.fx[k]);
     }
     for (const b of $$("[data-look]"))

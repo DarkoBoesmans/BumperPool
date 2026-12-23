@@ -115,12 +115,12 @@
       <svg class="o-icon"><use href="#i-gear" /></svg><span class="c-rail__label">Settings</span>
     </button>
     <span class="c-rail__sep"></span>
-    <button class="c-rail__btn" type="button" id="vPlayer" aria-pressed="true">
-      <svg class="o-icon"><use href="#i-eye" /></svg><span class="c-rail__label">Player view</span
+    <button class="c-rail__btn" type="button" id="vPlayer" aria-label="Player view" aria-pressed="true">
+      <svg class="o-icon"><use href="#i-eye" /></svg><span class="c-rail__label">Player</span
       ><kbd class="c-rail__key">P</kbd>
     </button>
-    <button class="c-rail__btn" type="button" id="vTop" aria-pressed="false">
-      <svg class="o-icon"><use href="#i-top" /></svg><span class="c-rail__label">Top view</span
+    <button class="c-rail__btn" type="button" id="vTop" aria-label="Top view" aria-pressed="false">
+      <svg class="o-icon"><use href="#i-top" /></svg><span class="c-rail__label">Top</span
       ><kbd class="c-rail__key">T</kbd>
     </button>
     <button class="c-rail__btn" type="button" id="optLines" aria-pressed="true">
@@ -231,8 +231,8 @@
         <h3 class="c-subhead">Last shots</h3>
         <ol class="c-log" id="log"></ol>
       </section>
-      <section class="o-stack__item" id="tpRules" role="tabpanel" aria-labelledby="tbRules">
-        <ul class="c-rules">
+      <section class="o-stack__item o-pages" id="tpRules" role="tabpanel" aria-labelledby="tbRules">
+        <ul class="o-pages__box c-rules" data-paged>
           <li class="c-rules__item">
             <span><b>Sink your five balls</b> into the goal at the far end. Your goal has a ring in your colour.</span>
           </li>

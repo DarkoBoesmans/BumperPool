@@ -4,7 +4,8 @@ import type { Look } from "../types";
 import { t } from "../i18n";
 import { me, saveMe, DEFAULT_LOOK } from "../profile/profile";
 import { ITEMS } from "../data/shop";
-import { paintPortrait } from "../people/portrait";
+import { paintFigure } from "../people/portrait";
+import { itemById } from "../data/shop";
 import { $, $$, esc } from "./dom";
 import { initTabs } from "./tabs";
 import { views, showView, backView } from "./menu";
@@ -178,7 +179,7 @@ const key = (v: unknown) => String(v);
 
 function build(): void {
   for (const [id, rows] of Object.entries(PANELS))
-    $("#" + id).innerHTML = rows
+    $(`#${id} [data-paged]`).innerHTML = rows
       .map((r) => {
         const opts = r.opts();
         const body =
@@ -209,10 +210,23 @@ function apply(k: keyof Look, raw: string): void {
     draft.trim = draft.shirt === "#e6dcc4" ? "#26262c" : "#e6dcc4";
 }
 
+/** a colour that isn't on the shelf (the look you start with, a shop print): the swatch nearest to it counts as chosen */
+function closest(opts: HTMLElement[], hex: string): HTMLElement | undefined {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
+    want = rgb(hex),
+    off = (b: HTMLElement) => rgb(b.dataset.v!).reduce((sum, c, i) => sum + Math.abs(c - want[i]), 0);
+  if (!hex.startsWith("#")) return undefined;
+  return opts.filter((b) => b.dataset.v).reduce((a, b) => (off(b) < off(a) ? b : a));
+}
+
 function sync(): void {
-  for (const b of $$("#meForm [data-k]"))
-    b.setAttribute("aria-checked", String(key(draft[b.dataset.k as keyof Look] ?? "") === b.dataset.v));
-  paintPortrait($<HTMLCanvasElement>("#meFace"), { look: draft, grade: "common" });
+  for (const row of $$("#meForm [role=radiogroup]")) {
+    const opts = $$("[data-k]", row),
+      v = key(draft[opts[0].dataset.k as keyof Look] ?? ""),
+      on = opts.find((b) => b.dataset.v === v) ?? closest(opts, v);
+    for (const b of opts) b.setAttribute("aria-checked", String(b === on));
+  }
+  paintFigure($<HTMLCanvasElement>("#meFace"), { look: draft, grade: "common" }, itemById(me.equip.cue)?.cue);
 }
 
 let ready = false;

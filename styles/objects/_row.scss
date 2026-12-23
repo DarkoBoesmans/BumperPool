@@ -9,8 +9,24 @@
   margin-top: $s2;
   &--foot {
     margin-top: $s3;
+    .c-btn {
+      min-width: 0;
+      line-height: 1.1;
+      white-space: normal; // long names wrap inside the button, the row stays one line
+    }
     @include below($bp-phone) {
-      flex-wrap: wrap;
+      gap: $s2;
+      .c-btn {
+        padding-inline: 14px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+    }
+    @media (max-width: $bp-tiny) {
+      .c-btn {
+        padding-inline: 9px;
+        font-size: 11.5px;
+      }
     }
     @include short {
       margin-top: 6px;

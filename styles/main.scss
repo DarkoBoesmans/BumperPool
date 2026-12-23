@@ -10,6 +10,7 @@
 @use "objects/icon";
 @use "objects/row";
 @use "objects/stack";
+@use "objects/pages";
 
 // shared controls
 @use "components/button";
@@ -41,6 +42,8 @@
 @use "components/whycard";
 @use "components/endcard";
 @use "components/modal";
+@use "components/options";
+@use "components/pager";
 @use "components/jukebox";
 @use "components/nowplaying";
 

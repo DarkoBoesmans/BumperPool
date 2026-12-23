@@ -82,8 +82,14 @@
       bottom: calc(env(safe-area-inset-bottom, 0px) + 280px); // above the camera tips, three lines in Dutch
     }
   }
-  // a phone on its side: one slim line above the spin pad
+  // a phone on its side: one slim line, on the menu's bottom edge or above the spin pad
   @include short {
+    body:has(#start:not([hidden])) & {
+      right: 50%;
+      bottom: env(safe-area-inset-bottom, 0px);
+      translate: 50% 0;
+      @include slim;
+    }
     body:has(#start[hidden]) & {
       right: 10px;
       bottom: calc(env(safe-area-inset-bottom, 0px) + 158px);

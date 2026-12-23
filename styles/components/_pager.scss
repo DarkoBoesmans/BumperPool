@@ -1,0 +1,62 @@
+// ‹ 1 / 3 › under a box with more than one page. On a phone on its side a menu's arrows stand beside its
+// title: height is what there is least of.
+@use "../settings/tokens" as *;
+@use "../tools/mixins" as *;
+
+.c-pager {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $s2;
+  &__btn {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 34px;
+    border: 2px solid $poster-ink;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    color: $poster-red;
+    cursor: pointer;
+    transition: translate 0.12s;
+    &:hover {
+      translate: 3px 0;
+    }
+    &:active {
+      translate: 0 2px;
+    }
+    &--prev {
+      .o-icon {
+        rotate: 180deg;
+      }
+      &:hover {
+        translate: -3px 0;
+      }
+    }
+    @include short {
+      height: 28px;
+    }
+    @include calm {
+      transition: none;
+    }
+  }
+  @include short {
+    .c-start & {
+      position: absolute;
+      left: 14px;
+      top: 8px;
+      gap: 4px;
+    }
+    &__btn {
+      width: 44px;
+    }
+  }
+  &__at {
+    min-width: 55px;
+    text-align: center;
+    font: 400 15px $f-display;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+  }
+}

@@ -25,6 +25,7 @@ import { say } from "./ui/bubble";
 import { banner } from "./ui/banner";
 import { initSpinPad } from "./ui/spinpad";
 import { initTabs } from "./ui/tabs";
+import { initPagers } from "./ui/pager";
 import { initSettings } from "./ui/settings";
 import { initHouse } from "./ui/house";
 import { initTutorial } from "./ui/tutorial";
@@ -139,6 +140,7 @@ function wireGame(): void {
     }
     if (k === "clock") resetTimer();
   });
+  initPagers();
   initSpinPad();
   initTutorial();
   initHouse();

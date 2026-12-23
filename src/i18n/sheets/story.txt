@@ -280,9 +280,9 @@ a Wie eerst alle vijf erin sjpeelt, pakt de manche. Ne match es twee winnende ma
 v Doe maar alsof je thuis bent
 a Doe gelijk of ge thuis zijt
 
-= The buttons top left: a cigar (1) fills the room with smoke, so the regulars aim worse and you see less. Whisky (2) blurs your view but stretches your aim line. Chalk (3) gives full spin without a miscue, but the dust makes your ball cling to the first ball it hits.
-v De knoppen linksboven: een sigaar (1) vult de zaal met rook, zodat de stamgasten slechter mikken en jij minder ziet. Whisky (2) maakt je zicht wazig maar verlengt je richtlijn. Krijt (3) geeft vol effect zonder ketser, maar door het stof plakt je bal aan de eerste bal die hij raakt.
-a De knoppen linksboven: ne sigoar (1) vult de zoal mee rook, zodat de sjtamgasten slechter mikken en gij minder ziet. Whisky (2) maakt ou zicht wazig mor verlengt ou mikleiding. Krijt (3) geeft vol effect zonder ketser, mor door 't sjtof plakt ou bol aan den eersten bol die hij raakt.
+= The buttons on the left: a cigar (1) fills the room with smoke, so the regulars aim worse and you see less. Whisky (2) blurs your view but stretches your aim line. Chalk (3) gives full spin without a miscue, but the dust makes your ball cling to the first ball it hits.
+v De knoppen links: een sigaar (1) vult de zaal met rook, zodat de stamgasten slechter mikken en jij minder ziet. Whisky (2) maakt je zicht wazig maar verlengt je richtlijn. Krijt (3) geeft vol effect zonder ketser, maar door het stof plakt je bal aan de eerste bal die hij raakt.
+a De knoppen links: ne sigoar (1) vult de zoal mee rook, zodat de sjtamgasten slechter mikken en gij minder ziet. Whisky (2) maakt ou zicht wazig mor verlengt ou mikleiding. Krijt (3) geeft vol effect zonder ketser, mor door 't sjtof plakt ou bol aan den eersten bol die hij raakt.
 
 
 = Done

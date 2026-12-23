@@ -4,7 +4,7 @@ Belgian tap billiards (golfbiljart) in browser. Rules: GZV spelreglement 2026-20
 
 ## Stack
 - TypeScript strict, three.js 0.128.0 from npm, Dart Sass, bun. Only open source, local tools.
-- `bun run dev` watch server, `bun run build` to `dist/` (index.html, legal.html + legal.js, 404.html, share.jpg, cafe.jpg, icons/, robots.txt, sitemap.xml, music/, licenses/), `bun run check` tsc, `bun test`, `bun run format` prettier.
+- `bun run dev` watch server, `bun run build` to `dist/` (index.html, legal.html + legal.js, 404.html, share.jpg, cafe.jpg, icons/, robots.txt, sitemap.xml, app.webmanifest, music/, licenses/), `bun run check` tsc, `bun test`, `bun run format` prettier.
 - Page markup in `html/` partials, pulled into `index.html` by `<!-- include: html/x.html -->` at build. No inline styles except data-driven CSS vars.
 - GitHub Pages via `.github/workflows/pages.yml` (Source: GitHub Actions): https://darkoboesmans.github.io/BumperPool/. PRs run check/test/build; deploy only from `main`. Actions pinned to SHA + tag comment.
 
@@ -34,7 +34,7 @@ Belgian tap billiards (golfbiljart) in browser. Rules: GZV spelreglement 2026-20
 ## Styles
 - `styles/` ITCSS layers: settings, tools, generic, elements, objects (`o-`), components (`c-`), utilities (`u-`).
 - BEM: `c-block__element--modifier`. State: `is-` classes.
-- Start menu: one fixed panel height, nothing jumps on select. One scroller per view (`c-view__body`, shop grid) with `more-below` fade. Hover = motion (lift, slide, bar), never colour alone.
+- Start menu: one fixed panel height, nothing jumps on select. Think phone game / PWA: menus never scroll unless there is no other way (only `legal.html` does). First a tighter layout (`below`, `short`, `max-height` queries), then pages: `data-paged` on the box (`src/ui/pager.ts`, `o-pages`, `c-pager`; items stay whole, swipe or arrows). Check 320x568 up to 1440x900 and phones on their side, in all three languages. Hover = motion (lift, slide, bar), never colour alone.
 
 ## Privacy, a11y
 - No cookies, analytics, ads, third-party scripts or embeds. Only `tjoepbiljart.*` localStorage via `src/profile/store.ts` (strictly necessary; old `golfbiljart.*` moved once). New storage or tracking: update `legal.html` first, ask consent if not strictly necessary.

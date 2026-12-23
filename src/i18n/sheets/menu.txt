@@ -225,9 +225,9 @@ a ~
 v Leg ze klaar
 a Leg ze kloar
 
-= Before the story starts, make your player: pick a name and a look, then press Done.
-v Maak eerst je speler voor het verhaal begint: kies een naam en een uiterlijk en druk dan op Klaar.
-a Moak eerst ou mannetje veur 't verhoal begint: kies ne noam en e kostuum en duw dan ip Klaar.
+= Before the story starts, make your player: pick a name and a look, then press Save player.
+v Maak eerst je speler voor het verhaal begint: kies een naam en een uiterlijk en druk dan op Speler bewaren.
+a Moak eerst ou mannetje veur 't verhoal begint: kies ne noam en e kostuum en duw dan ip Mannetje bewoaren.
 
 = Name
 v Naam
@@ -414,3 +414,267 @@ a Da café zit vol: der zen al vier man.
 = Can't reach the online cafés right now. Check your connection and try again.
 v De online cafés zijn nu niet bereikbaar. Controleer je verbinding en probeer opnieuw.
 a De online cafés zen nu nie te bereiken. Kijkt ou verbinding noa en probeert opnieuw.
+
+= Pages
+v Pagina's
+a Bladzekes
+
+= Previous page
+v Vorige pagina
+a Vorig bladzeken
+
+= Next page
+v Volgende pagina
+a Volgend bladzeken
+
+= On: anyone can walk in
+v Aan: iedereen mag binnen
+a Oan: iederien mag binnen
+
+= Belgian tap billiards. Beat all 18 regulars.
+v Golfbiljart op zijn Belgisch. Versla alle 18 stamgasten.
+a Golfbiljart op zen Belgisch. Klopt alle 18 stamgasten.
+
+= {price} · {n} short
+v {price} · {n} te kort
+a {price} · {n} te kort
+
+= All {n} steps
+v Alle {n} stappen
+a Alle {n} stappen
+
+= Skin
+v Huid
+a ~
+
+= Build
+v Bouw
+a ~
+
+= Slim
+v Slank
+a ~
+
+= Regular
+v Gewoon
+a Gewuun
+
+= Big
+v Stevig
+a ~
+
+= Frame
+v Figuur
+a ~
+
+= Broad
+v Breed
+a Brieed
+
+= Straight
+v Recht
+a ~
+
+= Curvy
+v Rond
+a ~
+
+= Wears
+v Draagt
+a Droagt
+
+= Trousers
+v Broek
+a Bruk
+
+= Skirt
+v Rok
+a ~
+
+= Colour
+v Kleur
+a Kleir
+
+= Bald
+v Kaal
+a Koal
+
+= Buzz
+v Tondeuse
+a ~
+
+= Short
+v Kort
+a ~
+
+= Side part
+v Zijstreep
+a ~
+
+= Quiff
+v Kuif
+a ~
+
+= Mohawk
+v Hanenkam
+a Oanekam
+
+= Curls
+v Krullen
+a ~
+
+= Bob
+v Bob
+a ~
+
+= Long
+v Lang
+a ~
+
+= Ponytail
+v Paardenstaart
+a Peirestjert
+
+= Pigtails
+v Staartjes
+a Stjertsjes
+
+= Bun
+v Dot
+a ~
+
+= Perm
+v Permanent
+a ~
+
+= Facial hair
+v Baard
+a Board
+
+= None
+v Geen
+a Gien
+
+= Stubble
+v Stoppels
+a ~
+
+= Moustache
+v Snor
+a ~
+
+= Goatee
+v Sik
+a ~
+
+= Beard
+v Baard
+a Board
+
+= Lipstick
+v Lippenstift
+a ~
+
+= Eyeshadow
+v Oogschaduw
+a Uugschaduw
+
+= Lashes
+v Wimpers
+a ~
+
+= Natural
+v Naturel
+a ~
+
+= Mascara
+v Mascara
+a ~
+
+= Blush
+v Blos
+a ~
+
+= Rosy
+v Blozend
+a Bluzend
+
+= Glasses
+v Bril
+a ~
+
+= Round
+v Rond
+a ~
+
+= Shirt
+v Hemd
+a Hemme
+
+= Hat
+v Hoed
+a Oed
+
+= Cap
+v Pet
+a Klak
+
+= Flat cap
+v Platte pet
+a Platte klak
+
+= Fedora
+v Fedora
+a ~
+
+= Beret
+v Baret
+a ~
+
+= Beanie
+v Muts
+a ~
+
+= Cowboy
+v Cowboy
+a ~
+
+= Earrings
+v Oorbellen
+a Uurbellen
+
+= Studs
+v Knopjes
+a Knopkes
+
+= Hoops
+v Ringen
+a ~
+
+= Neck
+v Hals
+a ~
+
+= Pearls
+v Parels
+a ~
+
+= Bow tie
+v Strikje
+a Striksken
+
+= No
+v Nee
+a Nieë
+
+= Yes
+v Ja
+a Joa
+
+= Print
+v Motief
+a ~
+
+= Plain
+v Effen
+a ~

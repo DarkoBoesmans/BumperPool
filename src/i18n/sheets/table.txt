@@ -278,13 +278,9 @@ a ~
 v Instellingen
 a ~
 
-= Player view
-v Spelerszicht
-a Zicht van de speler
-
-= Top view
-v Bovenaanzicht
-a Van boven
+= Top
+v Boven
+a ~
 
 = Lines
 v Lijnen
@@ -542,3 +538,11 @@ a Ne goeie pint.
 = It will do.
 v Het kan ermee door.
 a 't Ken ermee deur.
+
+= Player view
+v Spelerszicht
+a Zicht van de speler
+
+= Top view
+v Bovenaanzicht
+a Van boven

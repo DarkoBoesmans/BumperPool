@@ -1,5 +1,5 @@
 // The game menu, top left: menu, match sheet, settings, camera, lines, and the cigar and whisky with their meters.
-// On narrower screens it folds to icons with a tooltip.
+// On narrower screens it folds to icons with a tooltip, on a phone to icons with their name under them.
 @use "../settings/tokens" as *;
 @use "../tools/mixins" as *;
 
@@ -180,15 +180,9 @@
     top: auto;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
     left: calc(env(safe-area-inset-left, 0px) + 8px);
-    grid-template-columns: repeat(5, 44px);
+    grid-template-columns: repeat(5, 46px);
     &__sep {
       display: none;
-    }
-    &__label {
-      left: 50%;
-      top: auto;
-      bottom: calc(100% + 10px);
-      transform: translateX(-50%);
     }
     .c-hud:has(.c-power:not([hidden])) & {
       visibility: hidden;
@@ -196,6 +190,53 @@
     @include below($bp-tiny) {
       grid-template-columns: repeat(4, 44px); // three rows, clear of the spin pad
     }
+  }
+}
+
+// there is no pointer to hover with on a phone, so the names just stand there
+@mixin named {
+  .c-rail__btn {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: start;
+    gap: 1px;
+    width: 46px;
+    padding: 5px 0 0;
+    .o-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  .c-rail__label {
+    position: static;
+    width: auto;
+    padding: 0;
+    transform: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: 400 10px/1.1 $f-display;
+    letter-spacing: -0.02em;
+    opacity: 1;
+  }
+  .c-rail__meter {
+    left: 5px;
+    right: 5px;
+    bottom: 2px;
+  }
+}
+.c-rail {
+  @include upright {
+    grid-template-columns: repeat(5, 46px);
+    gap: 1px;
+    padding: 3px;
+    @include named;
+    @include below($bp-tiny) {
+      grid-template-columns: repeat(4, 46px);
+    }
+  }
+  @include short {
+    @include named;
   }
 }
 

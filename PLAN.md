@@ -4,7 +4,7 @@ Level: Showcase-game, eigen stack (geen Next.js of Payload) · Start: bestaand p
 
 ## Volgende stap
 
-Darko: PR #13 (v0.17.1) mergen. Daarna de PR van v0.17.2.
+Darko: PR #14 mergen (v0.17.1 en v0.17.2 samen), daarna de PR van v0.17.3.
 
 ## Fases
 
@@ -26,6 +26,14 @@ Darko: PR #13 (v0.17.1) mergen. Daarna de PR van v0.17.2.
   - [x] Linkvoorbeeld: nieuwe afbeelding, titels, beschrijvingen, iconen, JSON-LD
   - [ ] Commit, PR, merge door Darko
   - [ ] Na de merge: de link in WhatsApp sturen en het voorbeeld bekijken
+- [ ] 2d. Release v0.17.3 (branch `claude/v0.17.3`)
+  - [x] Titelscherm: lichter, zegt wat het spel is, alleen het kader knippert
+  - [x] Speler maken: juiste knopnaam, gekozen kleur zichtbaar, hele figuur, alle keuzes vertaald
+  - [x] Eerste spel op een gsm: namen onder de knoppen, cameratip van de ballen weg
+  - [x] Online in twee tabs, bijschrift volgt de schakelaar; schuifregelaars vullen
+  - [x] Winkel met tekeningen en "te kort"; uitleg in 3 stappen naast de 15
+  - [x] Geen scrollen meer in de menu's (bladzijden), app-manifest voor het beginscherm
+  - [ ] Commit, PR, merge door Darko
 - [ ] 2c. Daarna: overige juryfixes (`.jury/tjoepbiljart-local/scorecard.md`, lokaal)
   - [ ] Eerlijke melding als online plat ligt (drie talen)
   - [ ] Namen voor de huidskleuren (drie talen)

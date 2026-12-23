@@ -3,6 +3,7 @@ import { G } from "../core/state";
 import { me, beatenCount, TOTAL } from "../profile/profile";
 import { itemById } from "../data/shop";
 import { $, $$ } from "./dom";
+import { firstPage } from "./pager";
 import { t } from "../i18n";
 import { app } from "./app";
 
@@ -28,6 +29,7 @@ export function showView(v: View): void {
   $("#btnResume").hidden = !(app.inGame && G);
   if (v === "home") home();
   views[v]?.();
+  for (const box of $$(`.c-view[data-view="${v}"] [data-paged]`)) firstPage(box);
   const f = document.querySelector<HTMLElement>(
     `.c-start .c-view[data-view="${v}"] button:not([disabled]), .c-start .c-view[data-view="${v}"] input`,
   );

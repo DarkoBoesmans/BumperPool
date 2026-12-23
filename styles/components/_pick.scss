@@ -14,18 +14,34 @@
     min-height: 0;
   }
   @include below($bp-tablet) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: $s3;
     height: auto;
-    &__left {
-      grid-template-rows: auto clamp(150px, 26vh, 210px);
+  }
+  @include short {
+    grid-template: minmax(0, 1fr) / 1.3fr 1fr;
+  }
+}
+// under it: who you play as (not on a phone: your player is on the home screen) and the house rules
+.c-pick-foot {
+  @include below($bp-phone) {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    > .c-as {
+      display: none;
+    }
+    > #btnRules {
+      flex: 1 0 100%;
+      min-height: 36px;
     }
   }
   @include short {
-    grid-template-columns: 1.618fr 1fr;
-    height: calc(100vh - 150px);
-    &__left {
-      grid-template-rows: auto 1fr;
+    flex-wrap: nowrap;
+    > .c-as {
+      display: none;
+    }
+    > #btnRules {
+      flex: 0 1 auto;
     }
   }
 }
@@ -107,6 +123,12 @@
   }
   @include short {
     min-height: 30px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    padding: 0 3px;
+    &__gem {
+      display: none;
+    }
   }
   @include calm {
     transition: none;
@@ -118,4 +140,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: $s3;
   min-height: 0;
+  @include below($bp-phone) {
+    gap: $s2;
+  }
 }

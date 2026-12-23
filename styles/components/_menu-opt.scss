@@ -76,8 +76,35 @@
     transform: skewX(-10deg);
     white-space: nowrap;
   }
+  // a low phone: the titles alone, the line under them is what you find out by going in
+  @media (max-width: $bp-phone) and (max-height: 720px) {
+    &__desc {
+      display: none;
+    }
+  }
+  @media (max-width: $bp-phone) and (max-height: 660px) {
+    padding-block: 5px;
+    @media (max-width: $bp-tiny) {
+      padding-block: 1px;
+    }
+    &__title {
+      font-size: 17px;
+    }
+  }
+  // a game to go back to needs the room
+  .c-view:has(#btnResume:not([hidden])) & {
+    @media (max-height: 860px) {
+      &__desc {
+        display: none;
+      }
+    }
+  }
   @include short {
     padding: 3px 12px;
+    min-height: 40px;
+    @media (max-height: 340px) {
+      min-height: 32px;
+    }
     grid-template-columns: 28px 1fr auto;
     &__icon {
       width: 28px;
